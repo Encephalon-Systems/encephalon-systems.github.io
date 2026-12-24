@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eternity — Encephalon Systems</title>
+<meta name="description" content="The Eternity Edition rebuilds Encephalon in Prolog and Ada, and checks every port against the Rust it replaces. Its assistant is Aeterna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<div class="site">
+
+<header class="header">
+<nav class="nav wrap" aria-label="Main">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E</span>Encephalon</a>
+<div class="nav-links">
+<a href="lexi.html">Lexi</a>
+<a href="eternity.html" aria-current="page">Eternity</a>
+<a href="discere.html">Discere</a>
+<a href="fenestra.html">Fenestra</a>
+<a href="ada-prolog.html">ada-prolog</a>
+<a class="btn btn-outline" href="https://github.com/Encephalon-Systems/eternity">Source on GitHub</a>
+</div>
+</nav>
+</header>
+
+<nav class="page-nav" aria-label="On this page">
+<div class="wrap">
+<span class="here">Eternity</span>
+<a href="#rules">Its rules</a>
+<a href="#aeterna">Aeterna</a>
+<a href="#status">What is ported</a>
+<a href="#start">Get started</a>
+</div>
+</nav>
+
+<main id="top">
+<section class="hero wrap">
+<div class="hero-text">
+<p class="eyebrow">Encephalon, rewritten to last</p>
+<h1>Eternity rebuilds Lexi in Prolog and Ada.</h1>
+<p class="lede">The Eternity Edition ports Encephalon piece by piece: its logic to ISO Prolog that runs the same on two independent Prolog systems, and the rest to SPARK and Ada. Each port must answer exactly as the Rust it replaces. Its assistant is Aeterna.</p>
+<div class="actions">
+<a class="btn btn-primary" href="#start">Get started</a>
+<a class="btn btn-ghost" href="#status">See what is ported</a>
+</div>
+</div>
+
+<figure class="terminal">
+<div class="terminal-bar"><span>aeterna — Eternity’s chat</span><span>real session</span></div>
+<ol class="transcript" data-replay>
+<li class="turn"><span class="who wide">you</span><span class="said">Hello. My name is Ada.</span></li>
+<li class="turn aeterna"><span class="who wide">aeterna</span><span class="said">Hello! Nice to meet you, Ada. How are you?</span></li>
+<li class="turn"><span class="who wide">you</span><span class="said">What is a giraffe?</span></li>
+<li class="turn aeterna"><span class="who wide">aeterna</span><span class="said">A giraffe is a tall African mammal with a very long neck and legs. It is a kind of ungulate. Like all mammals, it is warm-blooded and live-bearing.</span></li>
+<li class="turn"><span class="who wide">you</span><span class="said">Is a chimpanzee an ape?</span></li>
+<li class="turn aeterna"><span class="who wide">aeterna</span><span class="said">Yes — a chimpanzee is an ape.</span></li>
+<li class="turn"><span class="who wide">you</span><span class="said">What is 17 times 23?</span></li>
+<li class="turn aeterna"><span class="who wide">aeterna</span><span class="said">17 * 23 = 391</span></li>
+<li class="turn"><span class="who wide">you</span><span class="said">I love rowing.</span></li>
+<li class="turn aeterna"><span class="who wide">aeterna</span><span class="said">What do you enjoy about rowing?</span></li>
+<li class="turn"><span class="who wide">you</span><span class="said">What is my name?</span></li>
+<li class="turn aeterna"><span class="who wide">aeterna</span><span class="said">You’re Ada.</span></li>
+</ol>
+<figcaption>Replies copied from Aeterna’s Markdown transcript. Every one came from her rules in Prolog.</figcaption>
+</figure>
+</section>
+
+<section class="glance" aria-label="At a glance">
+<dl class="glance-grid wrap">
+<div class="stat"><dt>of Lexi’s parts ported, each checked against it</dt><dd>20</dd></div>
+<div class="stat"><dt>Prolog systems; every case runs on both</dt><dd>2</dd></div>
+<div class="stat"><dt>plan verdicts, identical to Lexi’s</dt><dd>367,043</dd></div>
+<div class="stat"><dt>free and open source</dt><dd>GPL-3.0</dd></div>
+</dl>
+</section>
+
+<section id="rules" class="section wrap">
+<h2>Its rules</h2>
+<p class="section-lede">Durability means fewer moving parts and a second implementation of each one.</p>
+<ol class="steps">
+<li class="step">
+<span class="num">01</span>
+<h3>Prolog wherever practical</h3>
+<p class="body">Logic, rules, the parsing of fixed phrases and bookkeeping are ISO Prolog, and must run the same on Scryer Prolog and on <a href="ada-prolog.html">ada-prolog</a>.</p>
+</li>
+<li class="step">
+<span class="num">02</span>
+<h3>SPARK or Ada for the rest</h3>
+<p class="body">Numerical work, input and output, the clock, persistence and the host are Ada, proved in SPARK where practical, on <a href="discere.html">Discere</a> and <a href="fenestra.html">Fenestra</a>.</p>
+</li>
+<li class="step">
+<span class="num">03</span>
+<h3>Ported, not reimagined</h3>
+<p class="body">An oracle in the Rust runs it over a wide set of inputs and writes every answer as a Prolog fact. The port must give back all of them, on both systems.</p>
+</li>
+<li class="step">
+<span class="num">04</span>
+<h3>Extensions kept apart</h3>
+<p class="body">Anything beyond the Rust lives in its own files with its own tests, so the ported part stays comparable.</p>
+</li>
+</ol>
+</section>
+
+<section id="aeterna" class="section wrap">
+<h2>Aeterna</h2>
+<p class="section-lede">Her rules decide and word every reply. Intellectus, her comprehension model, reads questions; it never words an answer.</p>
+<div class="features">
+<div class="feature">
+<p class="crate">aeterna_math.pl</p>
+<h3>Exact arithmetic</h3>
+<p class="body">Sums and products worked out exactly, in Prolog, as Lexi does them.</p>
+<p class="try">Try: “What is 17 times 23?”</p>
+</div>
+<div class="feature">
+<p class="crate">aeterna_definitions.pl</p>
+<h3>Every definition Lexi gives</h3>
+<p class="body">4,772 short answers and 14,260 dictionary entries, exported from Lexi and checked against it on both Prologs.</p>
+<p class="try">Try: “What does gloomy mean?”</p>
+</div>
+<div class="feature">
+<p class="crate">aeterna_reason.pl</p>
+<h3>Reasoning over a taxonomy</h3>
+<p class="body">Lexi’s reasoner, ported: Yes with its chain, No only when earned, and “I don’t know either way” otherwise. About 16,800 cases checked.</p>
+<p class="try">Try: “Are whales fish?”</p>
+</div>
+<div class="feature">
+<p class="crate">Intellectus</p>
+<h3>Reading questions</h3>
+<p class="body">A small model reads a question (“The question asks what a koala eats.”); the rules answer only if its subject is in your own words. Its Ada port matches the Rust token for token.</p>
+<p class="try">Try: “What do koalas eat?”</p>
+</div>
+<div class="feature">
+<p class="crate">aeterna.pl</p>
+<h3>Replies built from your words</h3>
+<p class="body">Lexi’s reply plans, ported to Prolog: a plan is said only if it fits the turn, filled from what you said.</p>
+<p class="try">Try: “I love rowing.”</p>
+</div>
+<div class="feature">
+<p class="crate">the chat, on Fenestra</p>
+<h3>Conversations kept</h3>
+<p class="body">Save files you can pick up later, a CommonMark transcript of every session, and a command list that opens when you type a colon.</p>
+<p class="try">Try: “:load”</p>
+</div>
+<div class="feature">
+<p class="crate">voice, in Ada</p>
+<h3>A voice of her own</h3>
+<p class="body">A female formant voice synthesised in Ada from the CMU Pronouncing Dictionary: no recordings and no model, and the same sentence gives the same sound every time. It is off until you turn it on.</p>
+<p class="try">Try: “:voice on”</p>
+</div>
+</div>
+</section>
+
+<section id="status" class="section wrap">
+<h2>What is ported</h2>
+<p class="section-lede">Each row is checked against the Rust it replaces; the Prolog runs on Scryer Prolog and on ada-prolog.</p>
+<div class="table-wrap">
+<table class="spec">
+<thead><tr><th>Component</th><th>Rust it replaces</th><th>Checked</th></tr></thead>
+<tbody>
+<tr><td>Chronos</td><td>dates, intervals, agenda, time ranges</td><td>20,980 cases from the oracle</td></tr>
+<tr><td>Arithmetica</td><td>checked sums, exact scaling</td><td>6,339 cases</td></tr>
+<tr><td>Cosmos</td><td>placements, containment, doors, routes</td><td>3,306 random scripts</td></tr>
+<tr><td>Aeterna’s plans</td><td>reply plans, plan fit, slot words</td><td>367,043 fit verdicts, all identical; slot words measured at 97.9%</td></tr>
+<tr><td>Aeterna’s reasoner</td><td>is-a reasoning over the concept graph</td><td>about 16,800 verdicts, each sentence exact</td></tr>
+<tr><td>Aeterna, extended</td><td>who she is, definitions, “I don’t know”</td><td>43 cases, and every definition against Lexi</td></tr>
+<tr><td>Intellectus in Ada</td><td>the model’s tokenizer and decoding</td><td>211 readings, every token identical</td></tr>
+<tr><td>Discere</td><td>Burn, for training</td><td>38 tests, gradients checked numerically</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">To be sure the checks catch real bugs, a bug was planted in each component on purpose, and its cases caught it. Not ported yet: the grammar engine itself (about 158,000 lines, much of it a lexicon that belongs in Prolog as facts), memory, dialogue, teaching, and Lexi’s other readers.</p>
+</section>
+
+<section id="start" class="section wrap">
+<div class="start-panel">
+<div class="start-text">
+<h2>Talk to Aeterna</h2>
+<p>Needs GNAT and Alire, with ada-prolog, Discere and Fenestra checked out beside Eternity. Without Intellectus’s weights she runs on her rules alone. The tests also need Scryer Prolog and the Encephalon workspace, which runs the oracles.</p>
+<a class="btn btn-mint" href="https://github.com/Encephalon-Systems/eternity#readme">Read the full guide</a>
+</div>
+<div class="commands" data-copy>
+<pre><span class="comment"># get the source, side by side</span>
+git clone https://github.com/Encephalon-Systems/eternity
+git clone https://github.com/Encephalon-Systems/ada-prolog
+git clone https://github.com/Encephalon-Systems/discere
+git clone https://github.com/Encephalon-Systems/fenestra
+
+<span class="comment"># build the chat and start a conversation</span>
+cd eternity/chat
+alr build
+tools/chat.sh</pre>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="footer-row wrap">
+<p>Eternity is free software under the GNU GPL v3, as Encephalon is.</p>
+<p class="footer-links"><a href="https://github.com/Encephalon-Systems/eternity">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>

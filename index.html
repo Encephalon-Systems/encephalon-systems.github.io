@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encephalon Systems</title>
+<meta name="description" content="Lexi, a conversational agent built on a grammar engine, and the projects that rebuild it to last: Eternity, Discere, Fenestra and ada-prolog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<div class="site">
+
+<header class="header">
+<nav class="nav wrap" aria-label="Main">
+<a class="brand" href="index.html" aria-current="page"><span class="brand-mark" aria-hidden="true">E</span>Encephalon</a>
+<div class="nav-links">
+<a href="lexi.html">Lexi</a>
+<a href="eternity.html">Eternity</a>
+<a href="discere.html">Discere</a>
+<a href="fenestra.html">Fenestra</a>
+<a href="ada-prolog.html">ada-prolog</a>
+<a class="btn btn-outline" href="https://github.com/Encephalon-Systems">GitHub</a>
+</div>
+</nav>
+</header>
+
+<main id="top">
+<section class="hero wrap">
+<div class="hero-text">
+<p class="eyebrow">Encephalon Systems</p>
+<h1>Language software you can read and check.</h1>
+<p class="lede">Lexi is a conversational agent built on a grammar engine. It answers from rules, memory and explicit knowledge, and shows how it got there. Eternity rebuilds it in Prolog and Ada to last, on three libraries of its own: a Prolog system, a learning library and a terminal toolkit.</p>
+<div class="actions">
+<a class="btn btn-primary" href="lexi.html">Meet Lexi</a>
+<a class="btn btn-ghost" href="#projects">See every project</a>
+</div>
+</div>
+
+<figure class="terminal">
+<div class="terminal-bar"><span>how the projects fit</span><span>five repositories</span></div>
+<pre class="code"><span class="kw">Lexi</span>            the assistant and its grammar engine  <span class="comment">Rust</span>
+ └─ ported to
+<span class="kw">Eternity</span>        Lexi, rebuilt to last                 <span class="comment">Prolog, Ada</span>
+ ├─ <span class="kw">ada-prolog</span>  runs its rules                        <span class="comment">Ada, SPARK</span>
+ ├─ <span class="kw">Discere</span>     holds its models’ weights             <span class="comment">Ada, SPARK</span>
+ └─ <span class="kw">Fenestra</span>    draws its screen                      <span class="comment">Ada, SPARK</span></pre>
+<figcaption>Each port is checked against the Rust it replaces, case by case.</figcaption>
+</figure>
+</section>
+
+<section class="glance" aria-label="At a glance">
+<dl class="glance-grid wrap">
+<div class="stat"><dt>grammar patterns in Lexi's engine, each one tested</dt><dd>18,141</dd></div>
+<div class="stat"><dt>of Lexi's parts ported to Eternity, checked against it</dt><dd>20</dd></div>
+<div class="stat"><dt>SPARK checks proved in ada-prolog alone</dt><dd>1,027</dd></div>
+<div class="stat"><dt>free and open source</dt><dd>GPL · MIT</dd></div>
+</dl>
+</section>
+
+<section id="projects" class="section wrap">
+<h2>The projects</h2>
+<p class="section-lede">One assistant, and everything it takes to rebuild it without the dependencies it started with.</p>
+<div class="projects">
+
+<a class="project lead" href="lexi.html">
+<div class="tags"><span class="tag">Rust</span><span class="tag">GPL-3.0</span><span class="tag">Encephalon</span></div>
+<h3>Lexi and Lexicon Grammaticae</h3>
+<p class="body">A conversational agent built on a rule-based English grammar engine. Rules, memory and Prolog knowledge packs answer first, with the derivation attached; a small language model, Sermo, only picks a reply where the rules are silent, and the engine writes every sentence.</p>
+<ul class="facts">
+<li>18,141 grammar patterns over 223,521 word forms</li>
+<li>35 knowledge packs in Prolog, loaded on demand</li>
+<li>a 41 MB language model that runs on a CPU</li>
+</ul>
+<span class="more">Lexi’s page →</span>
+</a>
+
+<a class="project lead" href="eternity.html">
+<div class="tags"><span class="tag">Prolog</span><span class="tag">Ada</span><span class="tag">GPL-3.0</span></div>
+<h3>Eternity</h3>
+<p class="body">Encephalon rewritten for durability: Prolog wherever practical, on two independent Prolog systems, and SPARK or Ada for the rest. Its assistant is Aeterna.</p>
+<ul class="facts">
+<li>every port answers exactly as the Rust it replaces</li>
+<li>20 components, each checked on Scryer and ada-prolog</li>
+</ul>
+<span class="more">Eternity’s page →</span>
+</a>
+
+<a class="project" href="ada-prolog.html">
+<div class="tags"><span class="tag">Ada 2022</span><span class="tag">SPARK</span><span class="tag">MIT</span></div>
+<h3>ada-prolog</h3>
+<p class="body">An ISO Prolog interpreter, and a compiler that turns a Prolog program into a native executable through Ada.</p>
+<ul class="facts">
+<li>loads all 35 of Lexi’s knowledge packs</li>
+<li>65,451 answers identical, compiled and interpreted</li>
+</ul>
+<span class="more">ada-prolog’s page →</span>
+</a>
+
+<a class="project" href="discere.html">
+<div class="tags"><span class="tag">Ada 2022</span><span class="tag">SPARK</span><span class="tag">MIT</span></div>
+<h3>Discere</h3>
+<p class="body">A small machine-learning library, modelled on Candle: one tensor type, a recorded graph for gradients, layers and optimisers on top.</p>
+<ul class="facts">
+<li>index arithmetic proved free of overflow</li>
+<li>every op’s gradient checked numerically</li>
+</ul>
+<span class="more">Discere’s page →</span>
+</a>
+
+<a class="project" href="fenestra.html">
+<div class="tags"><span class="tag">Ada 2022</span><span class="tag">SPARK</span><span class="tag">MIT</span></div>
+<h3>Fenestra</h3>
+<p class="body">A terminal user-interface library in pure Ada, modelled on ratatui. No C code and no ncurses.</p>
+<ul class="facts">
+<li>character widths agree cell for cell with ratatui’s</li>
+<li>layout geometry and widths proved in SPARK</li>
+</ul>
+<span class="more">Fenestra’s page →</span>
+</a>
+
+</div>
+</section>
+
+<section id="principles" class="section principles wrap">
+<div class="principles-intro">
+<h2>What the projects share</h2>
+<p>Each part does the job it is reliable at, and each claim about it is something you can run.</p>
+</div>
+<ol class="principle-list">
+<li class="principle"><span class="num">1</span><span><strong>Deterministic stays deterministic</strong><span class="text">If a rule, parser, calculator or lookup can do it reliably, no model is asked.</span></span></li>
+<li class="principle"><span class="num">2</span><span><strong>Knowledge is inspectable</strong><span class="text">Facts are Prolog you can open and edit, not only model weights.</span></span></li>
+<li class="principle"><span class="num">3</span><span><strong>Ports are checked, not trusted</strong><span class="text">An oracle runs the original on thousands of inputs; the port must give every answer back.</span></span></li>
+<li class="principle"><span class="num">4</span><span><strong>Proved where it can be</strong><span class="text">Index arithmetic, text decoding and layout are proved in SPARK; the rest is tested.</span></span></li>
+<li class="principle"><span class="num">5</span><span><strong>Bugs found are bugs kept</strong><span class="text">Each one becomes a test, and a planted bug must fail the tests that guard it.</span></span></li>
+<li class="principle"><span class="num">6</span><span><strong>Free software</strong><span class="text">Lexi and Eternity under the GPL v3; the libraries under the MIT licence.</span></span></li>
+</ol>
+</section>
+</main>
+
+<footer class="footer">
+<div class="footer-row wrap">
+<p>Lexi, Lexicon Grammaticae and Eternity are free software under the GNU GPL v3; ada-prolog, Discere and Fenestra under the MIT licence.</p>
+<p class="footer-links"><a href="https://github.com/Encephalon-Systems">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>

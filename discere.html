@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discere — Encephalon Systems</title>
+<meta name="description" content="Discere is a small machine-learning library in Ada, modelled on Candle, with its index arithmetic proved in SPARK.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<div class="site">
+
+<header class="header">
+<nav class="nav wrap" aria-label="Main">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E</span>Encephalon</a>
+<div class="nav-links">
+<a href="lexi.html">Lexi</a>
+<a href="eternity.html">Eternity</a>
+<a href="discere.html" aria-current="page">Discere</a>
+<a href="fenestra.html">Fenestra</a>
+<a href="ada-prolog.html">ada-prolog</a>
+<a class="btn btn-outline" href="https://github.com/Encephalon-Systems/discere">Source on GitHub</a>
+</div>
+</nav>
+</header>
+
+<nav class="page-nav" aria-label="On this page">
+<div class="wrap">
+<span class="here">Discere</span>
+<a href="#design">Design</a>
+<a href="#packages">Packages</a>
+<a href="#saving">Saving</a>
+<a href="#tests">Tests</a>
+<a href="#start">Get started</a>
+</div>
+</nav>
+
+<main id="top">
+<section class="hero wrap">
+<div class="hero-text">
+<p class="eyebrow">Machine learning in Ada</p>
+<h1>Discere learns, with its indexing proved.</h1>
+<p class="lede">Discere (“to learn”) is a small machine-learning library in Ada 2022. Its index arithmetic is proved in SPARK, so no shape overflows and no index leaves a tensor. In Eternity it replaces the Rust library Burn.</p>
+<div class="actions">
+<a class="btn btn-primary" href="#start">Get started</a>
+<a class="btn btn-ghost" href="#packages">See the packages</a>
+</div>
+</div>
+
+<figure class="terminal">
+<div class="terminal-bar"><span>examples, from the README</span><span>Ada 2022</span></div>
+<pre class="code"><span class="comment">--  XOR, learned 4 of 4 in 300 AdamW steps</span>
+Model : Store;
+Init  : Discere.NN.Generator;
+L1    : <span class="kw">constant</span> Linear := New_Linear (Model, Init, 2, 8);
+L2    : <span class="kw">constant</span> Linear := New_Linear (Model, Init, 8, 2);
+Opt   : <span class="kw">constant</span> AdamW :=
+  (Learning_Rate =&gt; 0.05, Weight_Decay =&gt; 0.0, <span class="kw">others</span> =&gt; &lt;&gt;);
+
+<span class="comment">--  one step</span>
+G      : Tape;
+Hidden : <span class="kw">constant</span> Tensor :=
+  Tanh (G, Forward (L1, G, Model, Input (G, (4, 2), X)));
+Loss   : <span class="kw">constant</span> Tensor :=
+  Cross_Entropy (G, Forward (L2, G, Model, Hidden), Y);
+Zero_Grad (Model);
+Backward (G, Loss, Model);
+Step (Opt, Model);
+Clear (G);</pre>
+<figcaption>Every op computes its value at once and records how it was made; Backward walks the tape.</figcaption>
+</figure>
+</section>
+
+<section class="glance" aria-label="At a glance">
+<dl class="glance-grid wrap">
+<div class="stat"><dt>SPARK checks proved: shapes, counts, offsets</dt><dd>18</dd></div>
+<div class="stat"><dt>ops, every gradient checked numerically</dt><dd>18</dd></div>
+<div class="stat"><dt>tests, including resuming training exactly</dt><dd>38</dd></div>
+<div class="stat"><dt>free and open source</dt><dd>MIT</dd></div>
+</dl>
+</section>
+
+<section id="design" class="section wrap">
+<h2>Modelled on Candle, not Burn</h2>
+<p class="section-lede">Burn’s strength is its generic backends, built on Rust traits; that does not carry over to Ada and would only add weight. Candle has one concrete tensor type, a recorded graph for gradients, and thin layers and optimisers on top. So does Discere.</p>
+<ol class="steps">
+<li class="step"><span class="num">01</span><h3>One tensor type</h3><p class="body">Two-dimensional, row-major, single precision, on the CPU. A shape mismatch raises <code>Shape_Error</code> at the op that caused it.</p></li>
+<li class="step"><span class="num">02</span><h3>A tape per step</h3><p class="body">Ops record themselves on a <code>Tape</code>; <code>Backward</code> adds each parameter’s gradient into a <code>Store</code> that outlives the step.</p></li>
+<li class="step"><span class="num">03</span><h3>Thin layers</h3><p class="body"><code>Linear</code> and <code>Embedding</code>, initialised deterministically from a seeded generator, and SGD and AdamW to train them.</p></li>
+<li class="step"><span class="num">04</span><h3>Plain floating point</h3><p class="body">The kernels are plain Ada. Proving them free of float overflow would need bounds on the data, which training does not have.</p></li>
+</ol>
+</section>
+
+<section id="packages" class="section wrap">
+<h2>Packages</h2>
+<div class="table-wrap">
+<table class="spec">
+<thead><tr><th>Package</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td>Discere.Shapes</td><td>Shapes, element counts and row-major offsets. SPARK: 18 checks proved.</td></tr>
+<tr><td>Discere.Params</td><td>Trainable parameters: value, gradient and AdamW’s moments, in a <code>Store</code>.</td></tr>
+<tr><td>Discere.Graph</td><td><code>Tensor</code>s on a <code>Tape</code>, and <code>Backward</code>.</td></tr>
+<tr><td>Discere.NN</td><td><code>Linear</code> and <code>Embedding</code> layers.</td></tr>
+<tr><td>Discere.Optim</td><td>SGD, and AdamW with decoupled weight decay and bias correction.</td></tr>
+<tr><td>Discere.Persist</td><td>Saving and restoring what a <code>Store</code> has learned.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">The ops: Input, Var, Add, Sub, Mul, Add_Row (a broadcast bias), Scale, Matmul, Transpose, Relu, Tanh, Sigmoid, Gelu, Sum, Mean, Log_Softmax, Cross_Entropy and Embedding. Not yet: three-dimensional tensors, batched attention and layer norm. Eternity’s port of Intellectus keeps its weights in Discere’s arrays and runs the transformer itself.</p>
+</section>
+
+<section id="saving" class="section wrap">
+<h2>Saving what was learned</h2>
+<p class="section-lede">A save holds the values, AdamW’s two moments and the step count: everything needed to resume training exactly. It goes to a temporary file first and is renamed into place, so a crash during a save leaves the previous file intact.</p>
+<div class="table-wrap">
+<table class="spec">
+<thead><tr><th>Mode</th><th>Files</th></tr></thead>
+<tbody>
+<tr><td>Overwrite</td><td>One file, <code>model.dsc</code>, rewritten at every save.</td></tr>
+<tr><td>Per_Session</td><td>One file per session, <code>model-0001.dsc</code>, <code>model-0002.dsc</code>, …</td></tr>
+<tr><td>Per_Save</td><td>A new numbered file at every save, so every one is kept.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">The format is portable: little-endian integers and IEEE single-precision values. Loading into a store of a different shape raises <code>Format_Error</code> and leaves the store as it was.</p>
+</section>
+
+<section id="tests" class="section wrap">
+<h2>Tests that catch bugs</h2>
+<div class="features">
+<div class="feature"><p class="crate">gradients</p><h3>Every op, checked</h3><p class="body">Each op’s gradient against central finite differences, with the worst error below 10⁻⁴.</p></div>
+<div class="feature"><p class="crate">learning</p><h3>It learns</h3><p class="body">XOR, 4 of 4 in 300 AdamW steps; a next-token table from an embedding, a linear layer and cross-entropy, loss 1.95 → 0.0015.</p></div>
+<div class="feature"><p class="crate">persistence</p><h3>Resumes bit for bit</h3><p class="body">Restored exactly, training resumes bit for bit, and wrong shapes, truncated or foreign files are refused.</p></div>
+<div class="feature"><p class="crate">Discere.Parallel</p><h3>Threads, same bits</h3><p class="body">Half the physical cores, at least one: six cores give three threads. Matrix products, softmax and the loss split by rows, and every sum keeps its order, so one thread and many give identical results.</p></div>
+</div>
+<p class="note">A deliberately wrong tanh derivative fails three tests; skipping the restore of one AdamW moment fails three more.</p>
+</section>
+
+<section id="start" class="section wrap">
+<div class="start-panel">
+<div class="start-text">
+<h2>Build and test Discere</h2>
+<p>Needs GNAT and Alire, or gprbuild. The proof needs gnatprove.</p>
+<a class="btn btn-mint" href="https://github.com/Encephalon-Systems/discere#readme">Read the full guide</a>
+</div>
+<div class="commands" data-copy>
+<pre><span class="comment"># get the source</span>
+git clone https://github.com/Encephalon-Systems/discere
+cd discere
+
+<span class="comment"># build and run the 38 tests</span>
+alr build
+bin/test_discere
+
+<span class="comment"># prove the shapes</span>
+gnatprove -P discere.gpr --level=2 -u discere-shapes.ads</pre>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="footer-row wrap">
+<p>Discere is free software under the MIT licence.</p>
+<p class="footer-links"><a href="https://github.com/Encephalon-Systems/discere">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>

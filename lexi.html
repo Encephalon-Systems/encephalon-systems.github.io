@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lexi — Encephalon Systems</title>
+<meta name="description" content="Lexi is a conversational agent built on a grammar engine. It answers from rules, memory and explicit knowledge first, and shows how it got there.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<div class="site">
+
+<header class="header">
+<nav class="nav wrap" aria-label="Main">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E</span>Encephalon</a>
+<div class="nav-links">
+<a href="lexi.html" aria-current="page">Lexi</a>
+<a href="eternity.html">Eternity</a>
+<a href="discere.html">Discere</a>
+<a href="fenestra.html">Fenestra</a>
+<a href="ada-prolog.html">ada-prolog</a>
+<a class="btn btn-outline" href="https://github.com/Encephalon-Systems/Encephalon">Source on GitHub</a>
+</div>
+</nav>
+</header>
+
+<nav class="page-nav" aria-label="On this page">
+<div class="wrap">
+<span class="here">Lexi</span>
+<a href="#how">How it answers</a>
+<a href="#features">What it does</a>
+<a href="#principles">Principles</a>
+<a href="#start">Get started</a>
+</div>
+</nav>
+
+<main id="top">
+<section class="hero wrap">
+<div class="hero-text">
+<p class="eyebrow">A conversational agent built on a grammar engine</p>
+<h1>Lexi reasons in the open.</h1>
+<p class="lede">Lexi answers from grammar rules, memory and explicit knowledge first. Where the rules are silent, a small language model, Sermo, picks the reply, and the grammar engine writes every sentence it says. Ask “Why?” and Lexi shows how it got there.</p>
+<div class="actions">
+<a class="btn btn-primary" href="#start">Get started</a>
+<a class="btn btn-ghost" href="#how">See how it answers</a>
+</div>
+</div>
+
+<figure class="terminal">
+<div class="terminal-bar"><span>lexi — terminal chat</span><span>real session</span></div>
+<ol class="transcript" data-replay>
+<li class="turn"><span class="who">you</span><span class="said">If Lina is ready and calm, then Maya is happy.</span></li>
+<li class="turn"><span class="who">you</span><span class="said">Jo is cheerful provided that Maya is happy.</span></li>
+<li class="turn"><span class="who">you</span><span class="said">Lina is ready.</span></li>
+<li class="turn"><span class="who">you</span><span class="said">Is Jo cheerful?</span></li>
+<li class="turn lexi"><span class="who">lexi</span><span class="said">There is not enough information to decide. One possible chain still needs evidence that lina is calm.</span></li>
+<li class="turn"><span class="who">you</span><span class="said">Lina is calm because Ben is safe.</span></li>
+<li class="turn"><span class="who">you</span><span class="said">Could you tell me whether Jo is cheerful?</span></li>
+<li class="turn lexi"><span class="who">lexi</span><span class="said">Yes — Lina is ready. Ben is safe. Lina is calm because Ben is safe. If Lina is ready and calm, then Maya is happy. Jo is cheerful provided that Maya is happy.</span></li>
+<li class="turn"><span class="who">you</span><span class="said">Ben is not safe.</span></li>
+<li class="turn"><span class="who">you</span><span class="said">Is Jo cheerful?</span></li>
+<li class="turn lexi"><span class="who">lexi</span><span class="said">The premises conflict about whether ben is safe. I can’t rely on that chain.</span></li>
+</ol>
+<figcaption>Replies copied from Lexi’s terminal. The chain after “Yes” is Lexi’s own derivation.</figcaption>
+</figure>
+</section>
+
+<section class="glance" aria-label="At a glance">
+<dl class="glance-grid wrap">
+<div class="stat"><dt>grammar patterns, each one tested</dt><dd>18,141</dd></div>
+<div class="stat"><dt>word forms in its lexicon</dt><dd>223k</dd></div>
+<div class="stat"><dt>language model, runs on a CPU</dt><dd>41 MB</dd></div>
+<div class="stat"><dt>free and open source, in Rust</dt><dd>GPL-3.0</dd></div>
+</dl>
+</section>
+
+<section id="how" class="section wrap">
+<h2>How Lexi answers</h2>
+<p class="section-lede">Each part does the job it is reliable at. The language model never decides what is true, and never replaces an answer the rules worked out.</p>
+<ol class="steps">
+<li class="step">
+<span class="num">01</span>
+<h3>The grammar engine reads</h3>
+<p class="body">Lexicon Grammaticae tags every word and checks the sentence against its patterns and agreement rules before anything else happens.</p>
+</li>
+<li class="step">
+<span class="num">02</span>
+<h3>Rules answer first</h3>
+<p class="body">Reasoning, memory, arithmetic, the passage readers and the Prolog knowledge packs answer whatever they can, with the derivation attached. “I don’t know” is an answer too.</p>
+</li>
+<li class="step">
+<span class="num">03</span>
+<h3>Sermo picks the rest</h3>
+<p class="body">Only where the rules are silent, Sermo chooses among reply plans that fit the turn, each filled from your own words, like a name or an activity.</p>
+</li>
+<li class="step">
+<span class="num">04</span>
+<h3>The engine writes</h3>
+<p class="body">The grammar engine writes the plan as a sentence from its own verb tables and agreement rules. Sermo’s own words are rare, and must pass guards: no claims, nothing invented.</p>
+</li>
+</ol>
+</section>
+
+<section id="features" class="section wrap">
+<h2>What Lexi can do</h2>
+<div class="features">
+<div class="feature">
+<p class="crate">Lexicon Logos</p>
+<h3>Reasoning you can follow</h3>
+<p class="body">Combines stated conditions, spots a missing premise and flags conflicting evidence instead of guessing. A “No” must be earned.</p>
+<p class="try">Try: “What if Beth is not calm?”</p>
+</div>
+<div class="feature">
+<p class="crate">Lexicon Memoria</p>
+<h3>Memory that outlives the model</h3>
+<p class="body">What you teach Lexi is saved to your profile and stays put when the language model changes.</p>
+<p class="try">Try: “My name is Ada.”</p>
+</div>
+<div class="feature">
+<p class="crate">Lexicon Enkyklios</p>
+<h3>Knowledge you can open and edit</h3>
+<p class="body">Facts live in 35 Prolog knowledge packs that load on demand, not hidden in model weights.</p>
+<p class="try">Try: “What does a barometer measure?”</p>
+</div>
+<div class="feature">
+<p class="crate">Readers</p>
+<h3>Reading short passages</h3>
+<p class="body">Answers questions about a passage, says “probably” when it infers and quotes its evidence when you ask why.</p>
+<p class="try">Try: “Read passage: Xavri found gold.”</p>
+</div>
+<div class="feature">
+<p class="crate">Dictionary and thesaurus</p>
+<h3>Definitions and related words</h3>
+<p class="body">Definitions, synonyms, antonyms, broader and narrower terms for the words in its lexicon.</p>
+<p class="try">Try: “What is a synonym for happy?”</p>
+</div>
+<div class="feature">
+<p class="crate">Chronos · Cosmos · Arithmetica</p>
+<h3>Time, places and numbers</h3>
+<p class="body">Calendar arithmetic, rooms and routes, where objects were put, and exact calculation.</p>
+<p class="try">Try: “By the way, what is 8 times 7?”</p>
+</div>
+</div>
+</section>
+
+<section id="principles" class="section principles wrap">
+<div class="principles-intro">
+<h2>The smallest adequate component does the job</h2>
+<p>A lookup should not become a model inference. A Prolog query should not become a generated answer. A grammar check should not become a probability score.</p>
+</div>
+<ol class="principle-list">
+<li class="principle"><span class="num">1</span><span><strong>Deterministic stays deterministic</strong><span class="text">If a rule, parser, calculator or lookup can do it reliably, no generation is needed.</span></span></li>
+<li class="principle"><span class="num">2</span><span><strong>Neural parts are replaceable</strong><span class="text">Swap the model without replacing the grammar engine, memory or knowledge.</span></span></li>
+<li class="principle"><span class="num">3</span><span><strong>Knowledge is inspectable</strong><span class="text">Facts are explicit and human-editable, not only latent weights.</span></span></li>
+<li class="principle"><span class="num">4</span><span><strong>Knowledge is modular</strong><span class="text">Load only the subjects you need.</span></span></li>
+<li class="principle"><span class="num">5</span><span><strong>Memory is independent of the model</strong><span class="text">What Lexi learned does not vanish when the model changes.</span></span></li>
+<li class="principle"><span class="num">6</span><span><strong>Explainability matters</strong><span class="text">Wherever practical, Lexi shows how it reached a conclusion.</span></span></li>
+</ol>
+</section>
+
+<section id="start" class="section wrap">
+<div class="start-panel">
+<div class="start-text">
+<h2>Run Lexi on your machine</h2>
+<p>Needs Rust 1.85 or newer. On Linux, install the ALSA headers first (libasound2-dev and pkg-config on Debian or Ubuntu). Lexi opens full-screen in a terminal; add <code>-- --plain</code> for a simple line interface.</p>
+<a class="btn btn-mint" href="https://github.com/Encephalon-Systems/Encephalon#readme">Read the full guide</a>
+</div>
+<div class="commands" data-copy>
+<pre><span class="comment"># get the source</span>
+git clone https://github.com/Encephalon-Systems/Encephalon
+cd Encephalon
+
+<span class="comment"># start a conversation</span>
+cargo run --release --locked -p lexi
+
+<span class="comment"># or the grammar shell on its own</span>
+cargo run --release --locked -p lexicon_grammaticae</pre>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="footer-row wrap">
+<p>Lexi and Lexicon Grammaticae are free software under the GNU GPL v3.</p>
+<p class="footer-links"><a href="https://github.com/Encephalon-Systems/Encephalon">GitHub</a><a href="https://codeberg.org/VulpesPhantasma/lexicon_grammaticae">Codeberg</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fenestra — Encephalon Systems</title>
+<meta name="description" content="Fenestra is a terminal user-interface library in pure Ada 2022, modelled on ratatui. No C code, no ncurses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<div class="site">
+
+<header class="header">
+<nav class="nav wrap" aria-label="Main">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E</span>Encephalon</a>
+<div class="nav-links">
+<a href="lexi.html">Lexi</a>
+<a href="eternity.html">Eternity</a>
+<a href="discere.html">Discere</a>
+<a href="fenestra.html" aria-current="page">Fenestra</a>
+<a href="ada-prolog.html">ada-prolog</a>
+<a class="btn btn-outline" href="https://github.com/Encephalon-Systems/fenestra">Source on GitHub</a>
+</div>
+</nav>
+</header>
+
+<nav class="page-nav" aria-label="On this page">
+<div class="wrap">
+<span class="here">Fenestra</span>
+<a href="#drawing">How it draws</a>
+<a href="#packages">Packages</a>
+<a href="#start">Get started</a>
+</div>
+</nav>
+
+<main id="top">
+<section class="hero wrap">
+<div class="hero-text">
+<p class="eyebrow">Terminal interfaces in pure Ada</p>
+<h1>Fenestra draws terminal interfaces in Ada.</h1>
+<p class="lede">A terminal user-interface library in pure Ada 2022, modelled on Rust’s ratatui. No C code and no ncurses: the terminal is driven through termios and ioctl from the C library, by way of <code>Interfaces.C</code>, on Linux.</p>
+<div class="actions">
+<a class="btn btn-primary" href="#start">Get started</a>
+<a class="btn btn-ghost" href="#packages">See the packages</a>
+</div>
+</div>
+
+<figure class="terminal">
+<div class="terminal-bar"><span>Aeterna’s chat, 76 × 22</span><span>drawn by Fenestra</span></div>
+<pre class="code screen"> ETERNITY EDITION  |  AETERNA          Intellectus: on  |  23 December 2026
+ Conversational assistant. Rules in Prolog; Intellectus reads questions, th
+┌ TRANSCRIPT ──────────────────────────────────────────────────────────────┐
+│ 18:03  AETERNA  Hello! I&#x27;m Aeterna.                                      │
+│ 18:04  USER     Hello. My name is Ada.                                   │
+│ 18:04  AETERNA  Hello! Nice to meet you, Ada. How are you?               │
+│ 18:04  USER     I love rowing.                                           │
+│ 18:04  AETERNA  What do you enjoy about rowing?                          │
+│                                                                          │
+│                                                                          │
+┌ COMMANDS  |  Up/Down choose  Tab complete  Enter run  Esc close ─────────┐
+│ :load [name]     choose a saved conversation to continue; with a name, l…│
+│ :save &lt;name&gt;     keep this conversation under a name of your own         │
+│ :new             start a new conversation (she still remembers what you …│
+│ :clear           empty this conversation, on screen and in its save file │
+│ :forget          forget what she remembers about you                     │
+│ :quit            leave; every conversation is saved as you go            │
+└──────────────────────────────────────────────────────────────────────────┘
+┌ ENTRY ───────────────────────────────────────────────────────────────────┐
+│:                                                                         │
+└──────────────────────────────────────────────────────────────────────────┘
+ Source: plan, from your words (Prolog)  |  0.10 s</pre>
+<figcaption>Eternity’s chat, captured as text: bordered blocks, a command list drawn over the transcript, a one-line input and a status line.</figcaption>
+</figure>
+</section>
+
+<section class="glance" aria-label="At a glance">
+<dl class="glance-grid wrap">
+<div class="stat"><dt>SPARK checks proved in geometry and widths</dt><dd>53</dd></div>
+<div class="stat"><dt>lines of C</dt><dd>0</dd></div>
+<div class="stat"><dt>the unicode-width tables ratatui uses, cell for cell</dt><dd>0.2.3</dd></div>
+<div class="stat"><dt>free and open source</dt><dd>MIT</dd></div>
+</dl>
+</section>
+
+<section id="drawing" class="section wrap">
+<h2>How it draws</h2>
+<p class="section-lede">Immediate mode, as in ratatui: describe the whole screen each frame, and Fenestra writes only what changed.</p>
+<ol class="steps">
+<li class="step"><span class="num">01</span><h3>Lay out</h3><p class="body">Split an area by <code>Length</code>, <code>Percentage</code>, <code>Min</code> and <code>Fill</code>. The rectangle arithmetic is proved in SPARK.</p></li>
+<li class="step"><span class="num">02</span><h3>Render widgets</h3><p class="body"><code>Block</code>, <code>Paragraph</code>, <code>List</code>, <code>Clear</code> and <code>Text_Input</code> render into a <code>Buffer</code> of cells.</p></li>
+<li class="step"><span class="num">03</span><h3>Measure honestly</h3><p class="body">Wide and combining characters take the cells <code>unicode-width</code> gives them, so a screen laid out here matches one from a ratatui program.</p></li>
+<li class="step"><span class="num">04</span><h3>Write the difference</h3><p class="body">The terminal receives only the cells that changed since the last frame.</p></li>
+</ol>
+</section>
+
+<section id="packages" class="section wrap">
+<h2>Packages</h2>
+<div class="table-wrap">
+<table class="spec">
+<thead><tr><th>Package</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Fenestra</td><td>Colours (reset, indexed, RGB), styles and <code>Patch</code>.</td></tr>
+<tr><td>Fenestra.Geometry</td><td>Rectangles. <strong>SPARK, proved.</strong></td></tr>
+<tr><td>Fenestra.Width</td><td>A character’s display width. <strong>SPARK, proved.</strong></td></tr>
+<tr><td>Fenestra.Width_Table</td><td>Generated from unicode-width 0.2.3.</td></tr>
+<tr><td>Fenestra.UTF8</td><td>Decoding (malformed bytes become U+FFFD) and encoding.</td></tr>
+<tr><td>Fenestra.Texts</td><td><code>Span</code>, <code>Line</code>, <code>Text</code>, and word wrapping by display width.</td></tr>
+<tr><td>Fenestra.Buffers</td><td>The cell grid, wide and combining characters, the frame diff.</td></tr>
+<tr><td>Fenestra.Layout</td><td>Splitting an area by constraints.</td></tr>
+<tr><td>Fenestra.Widgets</td><td><code>Block</code>, <code>Paragraph</code>, <code>Clear</code>, <code>List</code>, <code>Text_Input</code>.</td></tr>
+<tr><td>Fenestra.Input</td><td>Escape sequences to key events; pure, and tested without a terminal.</td></tr>
+<tr><td>Fenestra.Terminals</td><td>Raw mode, the alternate screen, <code>Draw</code> and <code>Next_Event</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">The tests run headless: renders are compared as text and terminal output as bytes.</p>
+</section>
+
+<section id="start" class="section wrap">
+<div class="start-panel">
+<div class="start-text">
+<h2>Build Fenestra</h2>
+<p>Needs GNAT and Alire, or gprbuild, on Linux. The example is a chat screen: a title bar, a scrolling conversation, an input box and a status line.</p>
+<a class="btn btn-mint" href="https://github.com/Encephalon-Systems/fenestra#readme">Read the full guide</a>
+</div>
+<div class="commands" data-copy>
+<pre><span class="comment"># get the source</span>
+git clone https://github.com/Encephalon-Systems/fenestra
+cd fenestra
+
+<span class="comment"># build, test, try the example</span>
+alr build
+./bin/test_fenestra
+./bin/chat_demo
+
+<span class="comment"># prove geometry and widths: 53 checks</span>
+gnatprove -P prove.gpr --level=2</pre>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="footer-row wrap">
+<p>Fenestra is free software under the MIT licence.</p>
+<p class="footer-links"><a href="https://github.com/Encephalon-Systems/fenestra">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ada-prolog — Encephalon Systems</title>
+<meta name="description" content="ada-prolog is an ISO Prolog interpreter and compiler written in Ada 2022. It loads every one of Lexi's knowledge packs and answers as Scryer Prolog does.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<div class="site">
+
+<header class="header">
+<nav class="nav wrap" aria-label="Main">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E</span>Encephalon</a>
+<div class="nav-links">
+<a href="lexi.html">Lexi</a>
+<a href="eternity.html">Eternity</a>
+<a href="discere.html">Discere</a>
+<a href="fenestra.html">Fenestra</a>
+<a href="ada-prolog.html" aria-current="page">ada-prolog</a>
+<a class="btn btn-outline" href="https://github.com/Encephalon-Systems/ada-prolog">Source on GitHub</a>
+</div>
+</nav>
+</header>
+
+<nav class="page-nav" aria-label="On this page">
+<div class="wrap">
+<span class="here">ada-prolog</span>
+<a href="#scryer">Against Scryer</a>
+<a href="#compiler">The compiler</a>
+<a href="#spark">SPARK</a>
+<a href="#start">Get started</a>
+</div>
+</nav>
+
+<main id="top">
+<section class="hero wrap">
+<div class="hero-text">
+<p class="eyebrow">ISO Prolog in Ada 2022</p>
+<h1>ada-prolog runs and compiles ISO Prolog.</h1>
+<p class="lede">An ISO Prolog interpreter, and a compiler that turns a Prolog program into Ada, which GNAT builds into a standalone native executable. Its first job: load Lexi’s knowledge packs and give the same answers as Scryer Prolog.</p>
+<div class="actions">
+<a class="btn btn-primary" href="#start">Get started</a>
+<a class="btn btn-ghost" href="#compiler">See the compiler</a>
+</div>
+</div>
+
+<figure class="terminal">
+<div class="terminal-bar"><span>adaprolog --compile</span><span>from the README</span></div>
+<pre class="code"><span class="comment"># compile a knowledge pack to a native program</span>
+bin/adaprolog --compile /tmp/zoo -o zoology \
+    knowledge/zoology/main.pl
+
+<span class="comment"># and ask it</span>
+/tmp/zoo/zoology -g \
+  'findall(X, carnivore(X), L), writeq(L), nl'</pre>
+<figcaption>The executable keeps adaprolog’s command line, with the program already loaded.</figcaption>
+</figure>
+</section>
+
+<section class="glance" aria-label="At a glance">
+<dl class="glance-grid wrap">
+<div class="stat"><dt>of Lexi’s 35 knowledge packs answer exactly as on Scryer</dt><dd>32</dd></div>
+<div class="stat"><dt>answers identical, compiled and interpreted</dt><dd>65,451</dd></div>
+<div class="stat"><dt>SPARK checks proved, in seven units</dt><dd>1,027</dd></div>
+<div class="stat"><dt>free and open source</dt><dd>MIT</dd></div>
+</dl>
+</section>
+
+<section id="scryer" class="section wrap">
+<h2>Against Scryer Prolog</h2>
+<p class="section-lede">All 35 packs (101 files) load with no errors. For every predicate in every pack, every answer is compared in both systems. 32 packs match exactly; the other three differ for known reasons.</p>
+<div class="features">
+<div class="feature"><p class="crate">outdoor_gear · school_supplies</p><h3>Interleaved clauses</h3><p class="body">Predicates split across the file with no <code>discontiguous/1</code>. Scryer keeps only the last block; ada-prolog keeps every clause and warns, as ISO 7.4.3 suggests.</p></div>
+<div class="feature"><p class="crate">zoology</p><h3>The same, and a budget</h3><p class="body">The same problem in about 40 predicates, and one query that reaches the million-inference budget at different points: the two systems count inferences differently.</p></div>
+<div class="feature"><p class="crate">clause/2</p><h3>Where it follows ISO</h3><p class="body"><code>clause(H, 4)</code> raises a type error, and clauses asserted during an iteration are not seen (the logical update view). Scryer fails and loops.</p></div>
+</div>
+</section>
+
+<section id="compiler" class="section wrap">
+<h2>The compiler</h2>
+<p class="section-lede">It loads the program as usual, then writes it as Ada and builds it with gprbuild. Built-ins, cut, exceptions and inference counting run on the same engine as the interpreter, so they behave the same.</p>
+<ol class="steps">
+<li class="step"><span class="num">01</span><h3>Heads become code</h3><p class="body">Clause heads are matched natively, WAM-style: atoms, integers, floats and structures, in read or write mode.</p></li>
+<li class="step"><span class="num">02</span><h3>Facts become tables</h3><p class="body">Facts whose arguments are all atomic become constant tables: 425 of the packs’ 501 predicates.</p></li>
+<li class="step"><span class="num">03</span><h3>Clause code is SPARK</h3><p class="body">No function in it has a side effect, and every argument access can be proved within its structure’s arity.</p></li>
+<li class="step"><span class="num">04</span><h3>Dynamic stays dynamic</h3><p class="body">Predicates that assert and retract change are registered as terms and stay interpreted.</p></li>
+</ol>
+<div class="section-gap"></div>
+<div class="table-wrap">
+<table class="spec">
+<thead><tr><th>Workload</th><th>Interpreted</th><th>Compiled</th></tr></thead>
+<tbody>
+<tr><td>naive reverse of 30 items, 100,000 times</td><td><span class="num-col">21.9 s</span></td><td><span class="num-col">13.0 s</span></td></tr>
+<tr><td>every answer of every zoology predicate</td><td><span class="num-col">1.25 s</span></td><td><span class="num-col">0.92 s</span></td></tr>
+<tr><td>start up with all packs loaded</td><td><span class="num-col">38 ms</span></td><td><span class="num-col">16 ms</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Release builds, one run each after a warm-up. Building all 35 packs as one executable writes about 1 MB of Ada and takes 11 s with gprbuild; the executable is 3.5 MB.</p>
+</section>
+
+<section id="spark" class="section wrap">
+<h2>Proved in SPARK</h2>
+<p class="section-lede">Seven units hold the logic and are proved free of run-time errors, with functional contracts on top. The interpreter keeps the state and calls the proved operations.</p>
+<div class="table-wrap">
+<table class="spec">
+<thead><tr><th>Unit</th><th>What is proved</th></tr></thead>
+<tbody>
+<tr><td>Prolog.Text</td><td>UTF-8: <code>Decode</code> accepts only well-formed sequences, each exactly <code>Encode</code> of the code point it returns.</td></tr>
+<tr><td>Prolog.Int_Ops</td><td>64-bit arithmetic for <code>is/2</code> reports overflow exactly when the true result does not fit.</td></tr>
+<tr><td>Prolog.Atom_Tables</td><td><code>Name (Intern (S)) = S</code>, and no other atom is named S, so atoms compare by number.</td></tr>
+<tr><td>Prolog.Op_Tables</td><td>After <code>op/3</code> the operator has exactly its new definition; every other one looks up as before.</td></tr>
+<tr><td>Prolog.Float_Layout</td><td>Scryer’s float layout, which always reads back as a float.</td></tr>
+<tr><td>Prolog.Mark_Bits</td><td>The garbage collector’s sliding keeps survivors in order and never overwrites one not yet copied.</td></tr>
+<tr><td>Prolog.Lexical</td><td>When an atom needs quotes, and that a quoted atom has no raw control characters.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Writing the proofs found real bugs: <code>Decode</code> accepted code points above U+10FFFF and overlong encodings, some shifts raised overflow, the most negative 64-bit integer could not be read, and the smallest subnormal float was written differently from Scryer.</p>
+</section>
+
+<section id="start" class="section wrap">
+<div class="start-panel">
+<div class="start-text">
+<h2>Build ada-prolog</h2>
+<p>An Alire crate. Without Alire it needs GNAT and gprbuild (on Debian or Ubuntu: <code>apt install gnat gprbuild</code>).</p>
+<a class="btn btn-mint" href="https://github.com/Encephalon-Systems/ada-prolog#readme">Read the full guide</a>
+</div>
+<div class="commands" data-copy>
+<pre><span class="comment"># get the source</span>
+git clone https://github.com/Encephalon-Systems/ada-prolog
+cd ada-prolog
+
+<span class="comment"># build and test</span>
+alr build
+alr exec -- tests/run.sh
+
+<span class="comment"># or with gprbuild alone</span>
+gprbuild -P ada_prolog.gpr -j0</pre>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="footer-row wrap">
+<p>ada-prolog is free software under the MIT licence.</p>
+<p class="footer-links"><a href="https://github.com/Encephalon-Systems/ada-prolog">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>
