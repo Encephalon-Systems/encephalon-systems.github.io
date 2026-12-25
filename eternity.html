@@ -110,7 +110,7 @@
 
 <section id="aeterna" class="section wrap">
 <h2>Aeterna</h2>
-<p class="section-lede">Her rules decide and word every reply. Intellectus, her comprehension model, reads questions; it never words an answer.</p>
+<p class="section-lede">Her rules decide every reply, unless you switch them off. Intellectus, her comprehension model, reads questions, and may put an answer the rules found in its own words. A check comes first: if its version adds a word, number or name the source lacks, the rules’ wording is said instead.</p>
 <div class="features">
 <div class="feature">
 <p class="crate">aeterna_math.pl</p>
@@ -132,8 +132,8 @@
 </div>
 <div class="feature">
 <p class="crate">Intellectus</p>
-<h3>Reading questions</h3>
-<p class="body">A small model reads a question (“The question asks what a koala eats.”); the rules answer only if its subject is in your own words. Its Ada port matches the Rust token for token.</p>
+<h3>Reading, and rewording</h3>
+<p class="body">A small model reads a question (“The question asks what a koala eats.”); the rules answer only if its subject is in your own words. It may then reword what they found, and the rules check that too. Its Ada port matches the Rust token for token.</p>
 <p class="try">Try: “What do koalas eat?”</p>
 </div>
 <div class="feature">
