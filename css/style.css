@@ -671,6 +671,14 @@ a.project:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px;
 /* A heading with a lede under it keeps them together. */
 .section h2:has(+ .section-lede) { margin-bottom: 12px; }
 
-/* A terminal screen captured as text: small enough for 76 columns, and
- * lines close enough that box-drawing borders join. */
-.code.screen { font-size: 10.5px; line-height: 1.32; padding: 18px 20px; }
+/* Screenshots of the terminal: each opens at full size. */
+.shot { display: block; background: #000000; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot:focus-visible { outline: 3px solid var(--mint); outline-offset: -3px; }
+
+.shots {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 20px;
+}
