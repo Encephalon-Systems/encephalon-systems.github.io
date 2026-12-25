@@ -110,7 +110,7 @@
 
 <section id="aeterna" class="section wrap">
 <h2>Aeterna</h2>
-<p class="section-lede">Her rules decide every reply, unless you switch them off. Intellectus, her comprehension model, reads questions, and may put an answer the rules found in its own words. A check comes first: if its version adds a word, number or name the source lacks, the rules’ wording is said instead.</p>
+<p class="section-lede">Her rules decide every reply, unless you switch them off. Intellectus, her comprehension model, reads questions, and may put an answer the rules found in its own words. A check comes first: if its version adds a word, number or name the source lacks, runs two clauses together, or leaves out what a thing is, the rules’ wording is said instead. Every reply says where it came from.</p>
 <div class="features">
 <div class="feature">
 <p class="crate">aeterna_math.pl</p>
@@ -149,9 +149,38 @@
 <p class="try">Try: “:load”</p>
 </div>
 <div class="feature">
-<p class="crate">voice, in Ada</p>
-<h3>A voice of her own</h3>
-<p class="body">A female formant voice synthesised in Ada from the CMU Pronouncing Dictionary: no recordings and no model, and the same sentence gives the same sound every time. It is off until you turn it on.</p>
+<p class="crate">aeterna_memory.pl, with Discere</p>
+<h3>She learns what you tell her</h3>
+<p class="body">Facts about you and notes on any topic, kept word for word by the rules. Between sessions Intellectus learns them too, in a small adapter kept apart from the model. When your notes do not answer a question, she says what you did tell her, or that she does not know.</p>
+<p class="try">Try: “:learn A quokka is a small wallaby.”</p>
+</div>
+<div class="feature">
+<p class="crate">the chat</p>
+<h3>Reading text files</h3>
+<p class="body">Any plain-text file, read whole and kept as notes, so she can answer from it and Intellectus can learn it.</p>
+<p class="try">Try: “:read ~/notes.txt”</p>
+</div>
+<div class="feature">
+<p class="crate">aeterna_typos.pl, aeterna_grammar.pl</p>
+<h3>Past slips of the keyboard</h3>
+<p class="body">Typos and slips of grammar are read for what you meant, and she says how she read them.</p>
+<p class="try">Try: “Waht is a whale?”</p>
+</div>
+<div class="feature">
+<p class="crate">aeterna_dates.pl, aeterna_math_ext.pl</p>
+<h3>Dates, times, percentages</h3>
+<p class="body">The date and the time, days until a date, percentages and square roots, all worked out exactly.</p>
+<p class="try">Try: “How many days until March 5?”</p>
+</div>
+<div class="feature">
+<p class="crate">aeterna_care.pl</p>
+<h3>Danger and loss first</h3>
+<p class="body">When someone is in danger or has lost someone, that is answered before anything else, with the rules switched off too.</p>
+</div>
+<div class="feature">
+<p class="crate">voice, with Piper</p>
+<h3>Sam’s voice</h3>
+<p class="body">She speaks with Sam, a non-binary voice for Piper trained on Accenture’s Sam recordings (Apache 2.0). One script fetches Piper and the voice, pinned and checked; it is off until you turn it on.</p>
 <p class="try">Try: “:voice on”</p>
 </div>
 </div>
@@ -188,7 +217,7 @@
 <tr><td>Aeterna’s reasoner</td><td>is-a reasoning over the concept graph</td><td>about 16,800 verdicts, each sentence exact</td></tr>
 <tr><td>Aeterna, extended</td><td>who she is, definitions, “I don’t know”</td><td>43 cases, and every definition against Lexi</td></tr>
 <tr><td>Intellectus in Ada</td><td>the model’s tokenizer and decoding</td><td>211 readings, every token identical</td></tr>
-<tr><td>Discere</td><td>Burn, for training</td><td>38 tests, gradients checked numerically</td></tr>
+<tr><td>Discere</td><td>Burn, for training</td><td>46 tests, gradients checked numerically</td></tr>
 </tbody>
 </table>
 </div>
@@ -212,6 +241,7 @@ git clone https://github.com/Encephalon-Systems/fenestra
 <span class="comment"># build the chat and start a conversation</span>
 cd eternity/chat
 alr build
+tools/get_voice.sh   <span class="comment"># optional: her voice</span>
 tools/chat.sh</pre>
 </div>
 </div>
