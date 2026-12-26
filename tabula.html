@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabula — Encephalon Systems</title>
+<meta name="description" content="Tabula is a graphical user-interface library in Ada 2022: a pixel canvas, FreeType text, its own widgets and SDL3 windows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<div class="site">
+
+<header class="header">
+<nav class="nav wrap" aria-label="Main">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E</span>Encephalon</a>
+<div class="nav-links">
+<a href="lexi.html">Lexi</a>
+<a href="eternity.html">Eternity</a>
+<a href="discere.html">Discere</a>
+<a href="fenestra.html">Fenestra</a>
+<a href="tabula.html" aria-current="page">Tabula</a>
+<a href="ada-prolog.html">ada-prolog</a>
+<a class="btn btn-outline" href="https://github.com/Encephalon-Systems/tabula">Source on GitHub</a>
+</div>
+</nav>
+</header>
+
+<nav class="page-nav" aria-label="On this page">
+<div class="wrap">
+<span class="here">Tabula</span>
+<a href="#drawing">How it draws</a>
+<a href="#packages">Packages</a>
+<a href="#limits">Limits</a>
+<a href="#start">Get started</a>
+</div>
+</nav>
+
+<main id="top">
+<section class="hero wrap">
+<div class="hero-text">
+<p class="eyebrow">Graphical interfaces in Ada</p>
+<h1>Tabula draws windows in Ada.</h1>
+<p class="lede">A graphical user-interface library in Ada 2022, the companion of <a href="fenestra.html">Fenestra</a>. It draws every widget itself, into a canvas of pixels; SDL3 gives it a window and FreeType its letters. <i>Tabula</i> is Latin for a board, a writing tablet or a public notice.</p>
+<div class="actions">
+<a class="btn btn-primary" href="#start">Get started</a>
+<a class="btn btn-ghost" href="#packages">See the packages</a>
+</div>
+</div>
+
+<figure class="terminal">
+<div class="terminal-bar"><span>the example, 1100 × 700</span><span>drawn by Tabula</span></div>
+<a class="shot" href="img/tabula-demo.png"><img src="img/tabula-demo.png" width="1100" height="700" alt="Tabula’s example: a title bar, a transcript, a panel of meters, an entry field with a Submit button, and a status bar."></a>
+<figcaption>The institutional theme: navy bars, square borders, and colour only where it means something.</figcaption>
+</figure>
+</section>
+
+<section class="glance" aria-label="At a glance">
+<dl class="glance-grid wrap">
+<div class="stat"><dt>checks, run without a display</dt><dd>95</dd></div>
+<div class="stat"><dt>lines of C</dt><dd>0</dd></div>
+<div class="stat"><dt>the least contrast of text in the theme</dt><dd>4.5 : 1</dd></div>
+<div class="stat"><dt>free and open source</dt><dd>MIT</dd></div>
+</dl>
+</section>
+
+<section id="drawing" class="section wrap">
+<h2>How it draws</h2>
+<p class="section-lede">Immediate mode, as in Fenestra: the program describes the whole screen each time, and the widgets keep nothing in between.</p>
+<ol class="steps">
+<li class="step"><span class="num">01</span><h3>Lay out</h3><p class="body">Split the window with Fenestra’s <code>Length</code>, <code>Percentage</code>, <code>Min</code> and <code>Fill</code>, on its rectangles proved in SPARK.</p></li>
+<li class="step"><span class="num">02</span><h3>Draw widgets</h3><p class="body">Each draws into a <code>Canvas</code>, cut to its own area, so none can paint over its neighbour.</p></li>
+<li class="step"><span class="num">03</span><h3>Show it</h3><p class="body">The window shows the canvas, at the scale of the screen it is on.</p></li>
+<li class="step"><span class="num">04</span><h3>Test the picture</h3><p class="body">Only the window needs a display. Any screen can be drawn, checked pixel by pixel and saved without one.</p></li>
+</ol>
+</section>
+
+<section id="packages" class="section wrap">
+<h2>Packages</h2>
+<div class="table-wrap">
+<table class="spec">
+<thead><tr><th>Package</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Tabula</td><td>Colours, the <code>Institutional</code> theme, and contrast as WCAG 2 measures it.</td></tr>
+<tr><td>Tabula.Canvases</td><td>The pixels: fill, frame, blend, a clip, and saving a picture.</td></tr>
+<tr><td>Tabula.Fonts</td><td>Text by FreeType; fonts found by name through fontconfig.</td></tr>
+<tr><td>Tabula.Texts</td><td>Wrapping and shortening by measured width.</td></tr>
+<tr><td>Tabula.Widgets</td><td><code>Bar</code>, <code>Panel</code>, <code>Paragraph</code>, <code>Field</code>, <code>Button</code>, <code>Meter</code>, <code>Scrollbar</code>, <code>List</code>, <code>Transcript</code>.</td></tr>
+<tr><td>Tabula.Windows</td><td>A window by SDL3: keys, text, the pointer and the clipboard.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="limits" class="section wrap">
+<h2>Limits</h2>
+<p class="section-lede">Tabula is new, at version 0.1. What it does not do yet:</p>
+<ul class="facts">
+<li>It has been tested on Linux with Wayland only.</li>
+<li>Text runs left to right, one character at a time: no kerning, and no right-to-left or combining scripts.</li>
+<li>Screen readers are told nothing.</li>
+</ul>
+</section>
+
+<section id="start" class="section wrap">
+<div class="start-panel">
+<div class="start-text">
+<h2>Build Tabula</h2>
+<p>Needs GNAT and gprbuild on 64-bit Linux, with SDL3, FreeType and fontconfig installed and Fenestra checked out beside it. The example is a conversation in a window.</p>
+<a class="btn btn-mint" href="https://github.com/Encephalon-Systems/tabula#readme">Read the full guide</a>
+</div>
+<div class="commands" data-copy>
+<pre><span class="comment"># get the source, side by side</span>
+git clone https://github.com/Encephalon-Systems/fenestra
+git clone https://github.com/Encephalon-Systems/tabula
+cd tabula
+
+<span class="comment"># build, test, try the example</span>
+gprbuild -P tabula.gpr
+./bin/test_tabula
+./bin/conversation_demo</pre>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="footer-row wrap">
+<p>Tabula is free software under the MIT licence.</p>
+<p class="footer-links"><a href="https://github.com/Encephalon-Systems/tabula">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>

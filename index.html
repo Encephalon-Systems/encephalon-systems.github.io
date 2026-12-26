@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Encephalon Systems</title>
-<meta name="description" content="Lexi, a conversational agent built on a grammar engine, and the projects that rebuild it to last: Eternity, Discere, Fenestra and ada-prolog.">
+<meta name="description" content="Lexi, a conversational agent built on a grammar engine, and the projects that rebuild it to last: Eternity, Discere, Fenestra, Tabula and ada-prolog.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
@@ -24,6 +24,7 @@
 <a href="eternity.html">Eternity</a>
 <a href="discere.html">Discere</a>
 <a href="fenestra.html">Fenestra</a>
+<a href="tabula.html">Tabula</a>
 <a href="ada-prolog.html">ada-prolog</a>
 <a class="btn btn-outline" href="https://github.com/Encephalon-Systems">GitHub</a>
 </div>
@@ -35,7 +36,7 @@
 <div class="hero-text">
 <p class="eyebrow">Encephalon Systems</p>
 <h1>Language software you can read and check.</h1>
-<p class="lede">Lexi is a conversational agent built on a grammar engine. It answers from rules, memory and explicit knowledge, and shows how it got there. Eternity rebuilds it in Prolog and Ada to last, on three libraries of its own: a Prolog system, a learning library and a terminal toolkit.</p>
+<p class="lede">Lexi is a conversational agent built on a grammar engine. It answers from rules, memory and explicit knowledge, and shows how it got there. Eternity rebuilds it in Prolog and Ada to last, on four libraries of its own: a Prolog system, a learning library, and toolkits for the terminal and for windows.</p>
 <div class="actions">
 <a class="btn btn-primary" href="lexi.html">Meet Lexi</a>
 <a class="btn btn-ghost" href="#projects">See every project</a>
@@ -43,13 +44,14 @@
 </div>
 
 <figure class="terminal">
-<div class="terminal-bar"><span>how the projects fit</span><span>five repositories</span></div>
+<div class="terminal-bar"><span>how the projects fit</span><span>six repositories</span></div>
 <pre class="code"><span class="kw">Lexi</span>            the assistant and its grammar engine  <span class="comment">Rust</span>
  └─ ported to
 <span class="kw">Eternity</span>        Lexi, rebuilt to last                 <span class="comment">Prolog, Ada</span>
  ├─ <span class="kw">ada-prolog</span>  runs its rules                        <span class="comment">Ada, SPARK</span>
  ├─ <span class="kw">Discere</span>     holds its models’ weights             <span class="comment">Ada, SPARK</span>
- └─ <span class="kw">Fenestra</span>    draws its screen                      <span class="comment">Ada, SPARK</span></pre>
+ ├─ <span class="kw">Fenestra</span>    draws it on a terminal                <span class="comment">Ada, SPARK</span>
+ └─ <span class="kw">Tabula</span>      draws it in a window                  <span class="comment">Ada</span></pre>
 <figcaption>Each port is checked against the Rust it replaces, case by case.</figcaption>
 </figure>
 </section>
@@ -73,7 +75,7 @@
 <h3>Lexi and Lexicon Grammaticae</h3>
 <p class="body">A conversational agent built on a rule-based English grammar engine. Rules, memory and Prolog knowledge packs answer first, with the derivation attached; a small language model, Sermo, only picks a reply where the rules are silent, and the engine writes every sentence.</p>
 <ul class="facts">
-<li>18,141 grammar patterns over 223,521 word forms</li>
+<li>18,141 grammar patterns over more than 222,000 word forms</li>
 <li>35 knowledge packs in Prolog, loaded on demand</li>
 <li>a 41 MB language model that runs on a CPU</li>
 </ul>
@@ -83,10 +85,11 @@
 <a class="project lead" href="eternity.html">
 <div class="tags"><span class="tag">Prolog</span><span class="tag">Ada</span><span class="tag">GPL-3.0</span></div>
 <h3>Eternity</h3>
-<p class="body">Encephalon rewritten for durability: Prolog wherever practical, on two independent Prolog systems, and SPARK or Ada for the rest. Its assistant is Aeterna.</p>
+<p class="body">Encephalon rewritten for durability: Prolog wherever practical, on two independent Prolog systems, and SPARK or Ada for the rest. Its assistant is Aeterna, on a terminal or in a window.</p>
 <ul class="facts">
 <li>every port answers exactly as the Rust it replaces</li>
 <li>20 components, each checked on Scryer and ada-prolog</li>
+<li>runs with no network at all</li>
 </ul>
 <span class="more">Eternity’s page →</span>
 </a>
@@ -124,6 +127,17 @@
 <span class="more">Fenestra’s page →</span>
 </a>
 
+<a class="project" href="tabula.html">
+<div class="tags"><span class="tag">Ada 2022</span><span class="tag">MIT</span><span class="tag">new</span></div>
+<h3>Tabula</h3>
+<p class="body">A graphical user-interface library in Ada, Fenestra’s companion for windows. It draws every widget itself, on SDL3 and FreeType.</p>
+<ul class="facts">
+<li>every screen can be drawn and tested without a display</li>
+<li>draws Eternity’s window</li>
+</ul>
+<span class="more">Tabula’s page →</span>
+</a>
+
 </div>
 </section>
 
@@ -145,7 +159,7 @@
 
 <footer class="footer">
 <div class="footer-row wrap">
-<p>Lexi, Lexicon Grammaticae and Eternity are free software under the GNU GPL v3; ada-prolog, Discere and Fenestra under the MIT licence.</p>
+<p>Lexi, Lexicon Grammaticae and Eternity are free software under the GNU GPL v3; ada-prolog, Discere, Fenestra and Tabula under the MIT licence.</p>
 <p class="footer-links"><a href="https://github.com/Encephalon-Systems">GitHub</a></p>
 </div>
 </footer>

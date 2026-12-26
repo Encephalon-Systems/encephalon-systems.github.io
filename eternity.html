@@ -24,6 +24,7 @@
 <a href="eternity.html" aria-current="page">Eternity</a>
 <a href="discere.html">Discere</a>
 <a href="fenestra.html">Fenestra</a>
+<a href="tabula.html">Tabula</a>
 <a href="ada-prolog.html">ada-prolog</a>
 <a class="btn btn-outline" href="https://github.com/Encephalon-Systems/eternity">Source on GitHub</a>
 </div>
@@ -93,7 +94,7 @@
 <li class="step">
 <span class="num">02</span>
 <h3>SPARK or Ada for the rest</h3>
-<p class="body">Numerical work, input and output, the clock, persistence and the host are Ada, proved in SPARK where practical, on <a href="discere.html">Discere</a> and <a href="fenestra.html">Fenestra</a>.</p>
+<p class="body">Numerical work, input and output, the clock, persistence and the host are Ada, proved in SPARK where practical, on <a href="discere.html">Discere</a>, <a href="fenestra.html">Fenestra</a> and <a href="tabula.html">Tabula</a>.</p>
 </li>
 <li class="step">
 <span class="num">03</span>
@@ -121,7 +122,7 @@
 <div class="feature">
 <p class="crate">aeterna_definitions.pl</p>
 <h3>Every definition Lexi gives</h3>
-<p class="body">4,772 short answers and 14,260 dictionary entries, exported from Lexi and checked against it on both Prologs.</p>
+<p class="body">4,804 short answers and 14,261 dictionary entries, exported from Lexi and checked against it on both Prologs.</p>
 <p class="try">Try: “What does gloomy mean?”</p>
 </div>
 <div class="feature">
@@ -133,7 +134,7 @@
 <div class="feature">
 <p class="crate">Intellectus</p>
 <h3>Reading, and rewording</h3>
-<p class="body">A small model reads a question (“The question asks what a koala eats.”); the rules answer only if its subject is in your own words. It may then reword what they found, and the rules check that too. Its Ada port matches the Rust token for token.</p>
+<p class="body">A small model reads a question (“The question asks what a koala eats.”); the rules answer only if its subject is in your own words. It may then reword what they found, and the rules check that too. It has 84 million parameters in 87 MB, and gives the expected reading, word for word, on 67.8% of 3,336 held-out examples. Its Ada port matches the Rust token for token.</p>
 <p class="try">Try: “What do koalas eat?”</p>
 </div>
 <div class="feature">
@@ -143,7 +144,7 @@
 <p class="try">Try: “I love rowing.”</p>
 </div>
 <div class="feature">
-<p class="crate">the chat, on Fenestra</p>
+<p class="crate">the chat</p>
 <h3>Conversations kept</h3>
 <p class="body">Save files you can pick up later, a CommonMark transcript of every session, and a command list that opens when you type a colon.</p>
 <p class="try">Try: “:load”</p>
@@ -180,11 +181,27 @@
 <div class="feature">
 <p class="crate">voice, with Piper</p>
 <h3>Sam’s voice</h3>
-<p class="body">She speaks with Sam, a non-binary voice for Piper trained on Accenture’s Sam recordings (Apache 2.0). One script fetches Piper and the voice, pinned and checked; it is off until you turn it on.</p>
+<p class="body">She speaks with Sam, a semitone deeper: a non-binary voice for Piper trained on Accenture’s Sam recordings (Apache 2.0). One script fetches Piper and the voice, pinned and checked; it is off until you turn it on.</p>
 <p class="try">Try: “:voice on”</p>
+</div>
+<div class="feature">
+<p class="crate">safeguards.ads</p>
+<h3>No network, never root</h3>
+<p class="body">She starts in a namespace with no network, reads files only from your home folder, and declines to act online or make accounts. If the system refuses the namespace, she says at once that she is not walled off.</p>
+<p class="try">Try: “Sign me up for a newsletter.”</p>
+</div>
+<div class="feature">
+<p class="crate">two front ends, one conversation</p>
+<h3>On a terminal, or in a window</h3>
+<p class="body">The terminal chat is drawn by Fenestra and the window by Tabula. Both show the same saved conversations, commands and hardware panel.</p>
 </div>
 </div>
 <div class="shots">
+<figure class="terminal">
+<div class="terminal-bar"><span>in a window</span></div>
+<a class="shot" href="img/aeterna-window.png"><img src="img/aeterna-window.png" width="1200" height="780" loading="lazy" alt="Aeterna in a window: a conversation about koalas and whales, with a panel of hardware meters beside it."></a>
+<figcaption>New: Aeterna in a window, drawn by Tabula. The others are the terminal.</figcaption>
+</figure>
 <figure class="terminal">
 <div class="terminal-bar"><span>a long message</span></div>
 <a class="shot" href="img/aeterna-long-message.png"><img src="img/aeterna-long-message.png" width="1686" height="896" loading="lazy" alt="Aeterna’s chat: she has said what a whale is, and the entry box has grown to four rows for a long pasted message."></a>
@@ -228,7 +245,7 @@
 <div class="start-panel">
 <div class="start-text">
 <h2>Talk to Aeterna</h2>
-<p>Needs GNAT and Alire, with ada-prolog, Discere and Fenestra checked out beside Eternity. Without Intellectus’s weights she runs on her rules alone. The tests also need Scryer Prolog and the Encephalon workspace, which runs the oracles.</p>
+<p>Needs GNAT and Alire, with ada-prolog, Discere and Fenestra checked out beside Eternity. The window also needs Tabula, SDL3, FreeType and fontconfig. Without Intellectus’s weights she runs on her rules alone. The tests also need Scryer Prolog and the Encephalon workspace, which runs the oracles.</p>
 <a class="btn btn-mint" href="https://github.com/Encephalon-Systems/eternity#readme">Read the full guide</a>
 </div>
 <div class="commands" data-copy>
@@ -242,7 +259,12 @@ git clone https://github.com/Encephalon-Systems/fenestra
 cd eternity/chat
 alr build
 tools/get_voice.sh   <span class="comment"># optional: her voice</span>
-tools/chat.sh</pre>
+tools/chat.sh
+
+<span class="comment"># or in a window</span>
+git clone https://github.com/Encephalon-Systems/tabula ../../tabula
+alr exec -- gprbuild -P aeterna_window.gpr
+tools/window.sh</pre>
 </div>
 </div>
 </section>

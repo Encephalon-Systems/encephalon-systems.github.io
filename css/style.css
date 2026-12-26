@@ -345,8 +345,8 @@ code, pre, .mono { font-family: var(--mono); }
 
 /* What Lexi can do: a ruled grid of features. */
 .features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  display: flex;   /* so that a last row with room to spare is filled */
+  flex-wrap: wrap;
   gap: 1px;
   background: var(--rule);
   border: 1px solid var(--rule);
@@ -356,6 +356,8 @@ code, pre, .mono { font-family: var(--mono); }
 
 .feature {
   background: var(--card);
+  flex: 1 1 min(100%, 320px);
+  box-sizing: border-box;
   padding: 32px;
   display: flex;
   flex-direction: column;
@@ -553,7 +555,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 
 .projects {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
   gap: 20px;
 }
 
@@ -679,6 +681,6 @@ a.project:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px;
 .shots {
   margin-top: 32px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
   gap: 20px;
 }
