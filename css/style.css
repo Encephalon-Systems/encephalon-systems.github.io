@@ -1,4 +1,4 @@
-/* Encephalon Systems — the site's styles: the home page, Lexi's page and
+/* Encephalon Systems — the site's styles: the home page, Eternity's page and
  * a page for each project, all from the same parts.
  *
  * Every colour, font and size the site uses is named once below; the
@@ -242,8 +242,6 @@ code, pre, .mono { font-family: var(--mono); }
 .turn { display: flex; gap: 12px; }
 .turn .who { flex: 0 0 44px; color: var(--night-label); }
 .turn .said { flex: 1 1 auto; min-width: 0; color: var(--night-soft); }
-.turn.lexi .who { color: var(--mint); }
-.turn.lexi .said { color: var(--night-bright); }
 
 /* js/main.js replays the transcript once when it scrolls into view. */
 .transcript.replaying .turn { opacity: 0; transform: translateY(4px); }
@@ -310,7 +308,7 @@ code, pre, .mono { font-family: var(--mono); }
   max-width: 40em;
 }
 
-/* How Lexi answers: four numbered cards. */
+/* Four numbered cards. */
 .steps {
   list-style: none;
   margin: 0;
@@ -343,7 +341,7 @@ code, pre, .mono { font-family: var(--mono); }
   color: var(--ink-soft);
 }
 
-/* What Lexi can do: a ruled grid of features. */
+/* A ruled grid of features. */
 .features {
   display: flex;   /* so that a last row with room to spare is filled */
   flex-wrap: wrap;

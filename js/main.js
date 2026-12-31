@@ -85,7 +85,7 @@
       observer.disconnect();
       turns.forEach(function (turn, i) {
         // The assistant's replies wait a little longer, as if thinking.
-        var replies = turn.classList.contains('lexi') || turn.classList.contains('aeterna');
+        var replies = turn.classList.contains('aeterna');
         var delay = i * 420 + (replies ? 260 : 0);
         setTimeout(function () { turn.classList.add('shown'); }, delay);
       });

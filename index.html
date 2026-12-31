@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Encephalon Systems</title>
-<meta name="description" content="Lexi, a conversational agent built on a grammar engine, and the projects that rebuild it to last: Eternity, Discere, Fenestra, Tabula and ada-prolog.">
+<meta name="description" content="Eternity, an assistant built to last in Prolog and Ada, and the libraries it runs on: ada-prolog, Discere, Fenestra and Tabula.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
@@ -20,7 +20,6 @@
 <nav class="nav wrap" aria-label="Main">
 <a class="brand" href="index.html" aria-current="page"><span class="brand-mark" aria-hidden="true">E</span>Encephalon</a>
 <div class="nav-links">
-<a href="lexi.html">Lexi</a>
 <a href="eternity.html">Eternity</a>
 <a href="discere.html">Discere</a>
 <a href="fenestra.html">Fenestra</a>
@@ -36,30 +35,33 @@
 <div class="hero-text">
 <p class="eyebrow">Encephalon Systems</p>
 <h1>Language software you can read and check.</h1>
-<p class="lede">Lexi is a conversational agent built on a grammar engine. It answers from rules, memory and explicit knowledge, and shows how it got there. Eternity rebuilds it in Prolog and Ada to last, on four libraries of its own: a Prolog system, a learning library, and toolkits for the terminal and for windows.</p>
+<p class="lede">Eternity is built to last. Its assistant, Aeterna, answers from rules, memory and explicit knowledge, and says where every reply came from. Its logic is ISO Prolog that runs the same on two independent Prolog systems; the rest is SPARK and Ada, on four libraries of its own: a Prolog system, a learning library, and toolkits for the terminal and for windows.</p>
 <div class="actions">
-<a class="btn btn-primary" href="lexi.html">Meet Lexi</a>
+<a class="btn btn-primary" href="eternity.html">Meet Eternity</a>
 <a class="btn btn-ghost" href="#projects">See every project</a>
 </div>
 </div>
 
 <figure class="terminal">
-<div class="terminal-bar"><span>how the projects fit</span><span>six repositories</span></div>
-<pre class="code"><span class="kw">Lexi</span>            the assistant and its grammar engine  <span class="comment">Rust</span>
- └─ ported to
-<span class="kw">Eternity</span>        Lexi, rebuilt to last                 <span class="comment">Prolog, Ada</span>
+<div class="terminal-bar"><span>how the projects fit</span><span>ten repositories</span></div>
+<pre class="code"><span class="kw">Eternity</span>        Aeterna, an assistant built to last   <span class="comment">Prolog, Ada</span>
  ├─ <span class="kw">ada-prolog</span>  runs its rules                        <span class="comment">Ada, SPARK</span>
  ├─ <span class="kw">Discere</span>     holds its models’ weights             <span class="comment">Ada, SPARK</span>
  ├─ <span class="kw">Fenestra</span>    draws it on a terminal                <span class="comment">Ada, SPARK</span>
- └─ <span class="kw">Tabula</span>      draws it in a window                  <span class="comment">Ada</span></pre>
-<figcaption>Each port is checked against the Rust it replaces, case by case.</figcaption>
+ └─ <span class="kw">Tabula</span>      draws it in a window                  <span class="comment">Ada</span>
+<span class="kw">Libellus</span>        reads CommonMark: Lector, Scriptor    <span class="comment">Ada, SPARK</span>
+ ├─ <span class="kw">Pictura</span>     decodes its pictures                  <span class="comment">Ada, SPARK</span>
+ └─ <span class="kw">Nuntius</span>     fetches them over HTTPS               <span class="comment">Ada, SPARK</span>
+    └─ <span class="kw">Sigillum</span> on its own TLS 1.3                    <span class="comment">Ada, SPARK</span>
+<span class="kw">Firmamentum</span>     Ada’s discipline for JavaScript       <span class="comment">JavaScript</span></pre>
+<figcaption>Every rule runs on two Prolog systems, and each is checked case by case.</figcaption>
 </figure>
 </section>
 
 <section class="glance" aria-label="At a glance">
 <dl class="glance-grid wrap">
-<div class="stat"><dt>grammar patterns in Lexi's engine, each one tested</dt><dd>18,141</dd></div>
-<div class="stat"><dt>of Lexi's parts ported to Eternity, checked against it</dt><dd>20</dd></div>
+<div class="stat"><dt>components in Eternity, each checked on two Prologs</dt><dd>20</dd></div>
+<div class="stat"><dt>Prolog systems; every case runs on both</dt><dd>2</dd></div>
 <div class="stat"><dt>SPARK checks proved in ada-prolog alone</dt><dd>1,027</dd></div>
 <div class="stat"><dt>free and open source</dt><dd>GPL · MIT</dd></div>
 </dl>
@@ -67,27 +69,15 @@
 
 <section id="projects" class="section wrap">
 <h2>The projects</h2>
-<p class="section-lede">One assistant, and everything it takes to rebuild it without the dependencies it started with.</p>
+<p class="section-lede">One assistant and everything it runs on, and the libraries built beside it, written without borrowed dependencies.</p>
 <div class="projects">
-
-<a class="project lead" href="lexi.html">
-<div class="tags"><span class="tag">Rust</span><span class="tag">GPL-3.0</span><span class="tag">Encephalon</span></div>
-<h3>Lexi and Lexicon Grammaticae</h3>
-<p class="body">A conversational agent built on a rule-based English grammar engine. Rules, memory and Prolog knowledge packs answer first, with the derivation attached; a small language model, Sermo, only picks a reply where the rules are silent, and the engine writes every sentence.</p>
-<ul class="facts">
-<li>18,141 grammar patterns over more than 222,000 word forms</li>
-<li>35 knowledge packs in Prolog, loaded on demand</li>
-<li>a 41 MB language model that runs on a CPU</li>
-</ul>
-<span class="more">Lexi’s page →</span>
-</a>
 
 <a class="project lead" href="eternity.html">
 <div class="tags"><span class="tag">Prolog</span><span class="tag">Ada</span><span class="tag">GPL-3.0</span></div>
 <h3>Eternity</h3>
-<p class="body">Encephalon rewritten for durability: Prolog wherever practical, on two independent Prolog systems, and SPARK or Ada for the rest. Its assistant is Aeterna, on a terminal or in a window.</p>
+<p class="body">An assistant written for durability: Prolog wherever practical, on two independent Prolog systems, and SPARK or Ada for the rest. Its assistant is Aeterna, on a terminal or in a window.</p>
 <ul class="facts">
-<li>every port answers exactly as the Rust it replaces</li>
+<li>every port answers exactly as the Rust original</li>
 <li>20 components, each checked on Scryer and ada-prolog</li>
 <li>runs with no network at all</li>
 </ul>
@@ -99,7 +89,7 @@
 <h3>ada-prolog</h3>
 <p class="body">An ISO Prolog interpreter, and a compiler that turns a Prolog program into a native executable through Ada.</p>
 <ul class="facts">
-<li>loads all 35 of Lexi’s knowledge packs</li>
+<li>loads all 35 of Encephalon’s knowledge packs</li>
 <li>65,451 answers identical, compiled and interpreted</li>
 </ul>
 <span class="more">ada-prolog’s page →</span>
@@ -138,6 +128,61 @@
 <span class="more">Tabula’s page →</span>
 </a>
 
+<a class="project" href="https://github.com/Encephalon-Systems/libellus">
+<div class="tags"><span class="tag">Ada 2022</span><span class="tag">SPARK</span><span class="tag">MIT</span></div>
+<h3>Libellus</h3>
+<p class="body">A CommonMark reader in SPARK, with GitHub’s pipe tables. Lector shows a document in a window; Scriptor edits one. It never runs anything: no JavaScript, and none planned.</p>
+<ul class="facts">
+<li>all 652 examples of the CommonMark spec pass</li>
+<li>the whole library proved in SPARK</li>
+</ul>
+<span class="more">Libellus on GitHub →</span>
+</a>
+
+<a class="project" href="https://github.com/Encephalon-Systems/pictura">
+<div class="tags"><span class="tag">Ada 2022</span><span class="tag">SPARK</span><span class="tag">MIT</span></div>
+<h3>Pictura</h3>
+<p class="body">PNG, JPEG, TIFF, GIF and WebP decoders with no heap: a damaged or hostile file gets a status, never a crash or a read past its buffer.</p>
+<ul class="facts">
+<li>every decoder proved free of run-time errors</li>
+<li>pixels checked byte for byte against reference decoders</li>
+</ul>
+<span class="more">Pictura on GitHub →</span>
+</a>
+
+<a class="project" href="https://github.com/Encephalon-Systems/sigillum">
+<div class="tags"><span class="tag">Ada 2022</span><span class="tag">SPARK</span><span class="tag">MIT</span></div>
+<h3>Sigillum</h3>
+<p class="body">TLS 1.3 with its cryptography written here too: no OpenSSL and no C. Not yet reviewed by anyone outside the project, so not for anything that matters.</p>
+<ul class="facts">
+<li>connects to real servers and checks their certificates</li>
+<li>agrees with the standards’ examples and with OpenSSL</li>
+</ul>
+<span class="more">Sigillum on GitHub →</span>
+</a>
+
+<a class="project" href="https://github.com/Encephalon-Systems/nuntius">
+<div class="tags"><span class="tag">Ada 2022</span><span class="tag">SPARK</span><span class="tag">MIT</span></div>
+<h3>Nuntius</h3>
+<p class="body">An HTTPS client on Sigillum’s TLS 1.3, with no curl and no OpenSSL. Lector fetches a document’s web pictures with it, into memory only.</p>
+<ul class="facts">
+<li>no C library does its work</li>
+<li>its URLs and HTTP proved in SPARK</li>
+</ul>
+<span class="more">Nuntius on GitHub →</span>
+</a>
+
+<a class="project" href="https://github.com/Encephalon-Systems/firmamentum">
+<div class="tags"><span class="tag">JavaScript</span><span class="tag">MIT</span><span class="tag">new</span></div>
+<h3>Firmamentum</h3>
+<p class="body">Ada’s discipline for plain JavaScript, with no dependencies: checked types, records, lists and contracts, and a user interface built on them.</p>
+<ul class="facts">
+<li>templates for accounts, comments, a forum, a social network and mail</li>
+<li>tested in Chromium, Firefox and WebKit</li>
+</ul>
+<span class="more">Firmamentum on GitHub →</span>
+</a>
+
 </div>
 </section>
 
@@ -152,14 +197,14 @@
 <li class="principle"><span class="num">3</span><span><strong>Ports are checked, not trusted</strong><span class="text">An oracle runs the original on thousands of inputs; the port must give every answer back.</span></span></li>
 <li class="principle"><span class="num">4</span><span><strong>Proved where it can be</strong><span class="text">Index arithmetic, text decoding and layout are proved in SPARK; the rest is tested.</span></span></li>
 <li class="principle"><span class="num">5</span><span><strong>Bugs found are bugs kept</strong><span class="text">Each one becomes a test, and a planted bug must fail the tests that guard it.</span></span></li>
-<li class="principle"><span class="num">6</span><span><strong>Free software</strong><span class="text">Lexi and Eternity under the GPL v3; the libraries under the MIT licence.</span></span></li>
+<li class="principle"><span class="num">6</span><span><strong>Free software</strong><span class="text">Eternity under the GPL v3; the libraries under the MIT licence.</span></span></li>
 </ol>
 </section>
 </main>
 
 <footer class="footer">
 <div class="footer-row wrap">
-<p>Lexi, Lexicon Grammaticae and Eternity are free software under the GNU GPL v3; ada-prolog, Discere, Fenestra and Tabula under the MIT licence.</p>
+<p>Eternity is free software under the GNU GPL v3; ada-prolog, Discere, Fenestra, Tabula, Libellus, Pictura, Sigillum, Nuntius and Firmamentum under the MIT licence.</p>
 <p class="footer-links"><a href="https://github.com/Encephalon-Systems">GitHub</a></p>
 </div>
 </footer>
