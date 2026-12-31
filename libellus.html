@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libellus — Encephalon Systems</title>
+<meta name="description" content="Libellus is a CommonMark reader in SPARK Ada, proved free of run-time errors, with Lector, a viewer, and Scriptor, an editor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<div class="site">
+
+<header class="header">
+<nav class="nav wrap" aria-label="Main">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E</span>Encephalon</a>
+<div class="nav-links">
+<a href="eternity.html">Eternity</a>
+<a href="ada-prolog.html">ada-prolog</a>
+<a href="discere.html">Discere</a>
+<a href="fenestra.html">Fenestra</a>
+<a href="tabula.html">Tabula</a>
+<a href="libellus.html" aria-current="page">Libellus</a>
+<a href="pictura.html">Pictura</a>
+<a href="sigillum.html">Sigillum</a>
+<a href="nuntius.html">Nuntius</a>
+<a href="firmamentum.html">Firmamentum</a>
+<a class="btn btn-outline" href="https://github.com/Encephalon-Systems/libellus">Source on GitHub</a>
+</div>
+</nav>
+</header>
+
+<nav class="page-nav" aria-label="On this page">
+<div class="wrap">
+<span class="here">Libellus</span>
+<a href="#reader">The reader</a>
+<a href="#safe">Safe by design</a>
+<a href="#lector">Lector</a>
+<a href="#scriptor">Scriptor</a>
+<a href="#start">Get started</a>
+</div>
+</nav>
+
+<main id="top">
+<section class="hero wrap">
+<div class="hero-text">
+<p class="eyebrow">CommonMark in SPARK</p>
+<h1>Libellus reads Markdown, and proves it.</h1>
+<p class="lede">Libellus (“little book”) reads Markdown as the CommonMark Spec 0.31.2 describes it, and GitHub’s pipe tables as cmark-gfm does, into a document tree. The whole library is written in SPARK and proved free of run-time errors. It never runs anything.</p>
+<div class="actions">
+<a class="btn btn-primary" href="#start">Get started</a>
+<a class="btn btn-ghost" href="#lector">See Lector and Scriptor</a>
+</div>
+</div>
+
+<figure class="terminal">
+<div class="terminal-bar"><span>the tests, from the README</span><span>Ada 2022</span></div>
+<pre class="code"><span class="comment"># the library and its tests</span>
+gprbuild -P tests/libellus_tests.gpr \
+  -XLIBELLUS_CONTRACTS=on
+bin/tests-contracts-on/test_libellus
+
+<span class="comment"># one section, or one example</span>
+bin/tests-contracts-on/test_libellus "Lists"
+bin/tests-contracts-on/test_libellus 317
+
+<span class="comment"># the proofs</span>
+gnatprove -P libellus.gpr --level=2</pre>
+<figcaption>Every one of the spec’s 652 examples passes.</figcaption>
+</figure>
+</section>
+
+<section class="glance" aria-label="At a glance">
+<dl class="glance-grid wrap">
+<div class="stat"><dt>CommonMark spec examples, every one passing</dt><dd>652</dd></div>
+<div class="stat"><dt>pipe table cases, checked against cmark-gfm</dt><dd>1,580</dd></div>
+<div class="stat"><dt>SPARK checks proved, none open</dt><dd>2,065</dd></div>
+<div class="stat"><dt>free and open source</dt><dd>MIT</dd></div>
+</dl>
+</section>
+
+<section id="reader" class="section wrap">
+<h2>The reader</h2>
+<p class="section-lede">Each part of the spec has a package of its own, and every package is proved.</p>
+<div class="table-wrap">
+<table class="spec">
+<thead><tr><th>Package</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td>Libellus.UTF8</td><td>UTF-8 one code point at a time; every malformed sequence reads as U+FFFD and one byte.</td></tr>
+<tr><td>Libellus.Classes</td><td>The spec’s character classes: ASCII and Unicode punctuation, Unicode whitespace.</td></tr>
+<tr><td>Libellus.Entities</td><td>The 2,125 HTML5 named character references that end in a semicolon.</td></tr>
+<tr><td>Libellus.Inlines</td><td>Escapes, references, code spans, emphasis, links and images, autolinks, raw HTML, line breaks.</td></tr>
+<tr><td>Libellus.Link_Syntax</td><td>Link labels, destinations, titles and definitions, which both parsers read.</td></tr>
+<tr><td>Libellus.Tags</td><td>HTML tags, and the seven kinds of HTML block start and end.</td></tr>
+<tr><td>Libellus.Markup</td><td>The few HTML tags a document uses where Markdown has no syntax: tables, strikethrough, highlight and others.</td></tr>
+<tr><td>Libellus.HTML</td><td>Output, always safe.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Proved for any input within the limits the preconditions state (a source under 2³⁰ bytes): no index out of range, no overflow, every loop ends, every contract holds.</p>
+</section>
+
+<section id="safe" class="section wrap">
+<h2>Safe by design</h2>
+<p class="section-lede">A reader should not let script in, so Libellus has no JavaScript support, and none is planned.</p>
+<div class="features">
+<div class="feature"><p class="crate">Libellus.HTML</p><h3>Raw HTML as text</h3><p class="body">Raw HTML is written as text, never as markup.</p></div>
+<div class="feature"><p class="crate">links</p><h3>No dangerous schemes</h3><p class="body">A link or picture to javascript:, vbscript:, file: or data: goes nowhere, however its scheme is spelt; only PNG, GIF, JPEG and WebP pictures may be data.</p></div>
+<div class="feature"><p class="crate">tests</p><h3>The raw route stays in the tests</h3><p class="body">The spec’s expected output holds raw HTML, so the tests compare through a route kept in tests/. No program built from the library can reach it.</p></div>
+</div>
+</section>
+
+<section id="lector" class="section wrap">
+<h2>Lector, the viewer</h2>
+<p class="section-lede">Lector (“reader”) shows a document in a window, drawn with Tabula from the blocks Libellus reads, not from HTML.</p>
+<div class="features">
+<div class="feature"><p class="crate">drawing</p><h3>Drawn as meant</h3><p class="body">Emphasis, code, links and line breaks are drawn as such; tables as a grid, highlights, underlines, strikes and checkboxes as what they mean.</p></div>
+<div class="feature"><p class="crate">nothing runs</p><h3>Nothing runs or opens</h3><p class="body">Nothing in a document runs or opens. A link is only shown, and the status bar says where it leads.</p></div>
+<div class="feature"><p class="crate">files</p><h3>The files beside it</h3><p class="body">The Markdown documents of its folder, in a tree that opens in place, by mouse or keyboard.</p></div>
+</div>
+</section>
+
+<section id="scriptor" class="section wrap">
+<h2>Scriptor, the editor</h2>
+<p class="section-lede">Scriptor (“writer”) edits a Markdown document as a document: you type on the drawn page, as in a word processor.</p>
+<div class="features">
+<div class="feature"><p class="crate">toolbar</p><h3>A button for everything</h3><p class="body">File, Edit, the paragraph’s style, Format and Lists in menus; code, quotes, links, pictures and lines as buttons.</p></div>
+<div class="feature"><p class="crate">CommonMark</p><h3>Stays CommonMark</h3><p class="body">Underline, strike and highlight are written as the inline HTML a CommonMark reader keeps.</p></div>
+<div class="feature"><p class="crate">undo</p><h3>Undo, proved</h3><p class="body">The text and its undo log are in SPARK and proved; undo keeps 1,000 steps and 64 MB of changes.</p></div>
+<div class="feature"><p class="crate">random edits</p><h3>Tested by random editing</h3><p class="body">60 seeds of 500 episodes, 3.6 million steps, each checked to be read back, laid out and undone exactly.</p></div>
+</div>
+<p class="note">Saving writes a new file and renames it over the old one, so a failed save leaves the old file whole.</p>
+</section>
+
+<section id="start" class="section wrap">
+<div class="start-panel">
+<div class="start-text">
+<h2>Build and test Libellus</h2>
+<p>Needs GNAT and gprbuild; the proofs need gnatprove 15 or 16. Lector and Scriptor also need Tabula and Fenestra checked out beside Libellus, and SDL3, FreeType and fontconfig.</p>
+<a class="btn btn-mint" href="https://github.com/Encephalon-Systems/libellus#readme">Read the full guide</a>
+</div>
+<div class="commands" data-copy>
+<pre><span class="comment"># get the source</span>
+git clone https://github.com/Encephalon-Systems/libellus
+cd libellus
+
+<span class="comment"># the library and its tests</span>
+gprbuild -P tests/libellus_tests.gpr -XLIBELLUS_CONTRACTS=on
+bin/tests-contracts-on/test_libellus
+
+<span class="comment"># the viewer and the editor</span>
+gprbuild -P lector/lector.gpr && bin/lector README.md
+gprbuild -P scriptor/scriptor.gpr && bin/scriptor README.md</pre>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="footer-row wrap">
+<p>Libellus is free software under the MIT licence.</p>
+<p class="footer-links"><a href="https://github.com/Encephalon-Systems/libellus">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>

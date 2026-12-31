@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firmamentum — Encephalon Systems</title>
+<meta name="description" content="Firmamentum brings Ada's discipline to plain JavaScript with no dependencies: checked types, records, contracts, and a user interface built on them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<div class="site">
+
+<header class="header">
+<nav class="nav wrap" aria-label="Main">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E</span>Encephalon</a>
+<div class="nav-links">
+<a href="eternity.html">Eternity</a>
+<a href="ada-prolog.html">ada-prolog</a>
+<a href="discere.html">Discere</a>
+<a href="fenestra.html">Fenestra</a>
+<a href="tabula.html">Tabula</a>
+<a href="libellus.html">Libellus</a>
+<a href="pictura.html">Pictura</a>
+<a href="sigillum.html">Sigillum</a>
+<a href="nuntius.html">Nuntius</a>
+<a href="firmamentum.html" aria-current="page">Firmamentum</a>
+<a class="btn btn-outline" href="https://github.com/Encephalon-Systems/firmamentum">Source on GitHub</a>
+</div>
+</nav>
+</header>
+
+<nav class="page-nav" aria-label="On this page">
+<div class="wrap">
+<span class="here">Firmamentum</span>
+<a href="#types">Types</a>
+<a href="#ui">The interface</a>
+<a href="#templates">Templates</a>
+<a href="#tests">Tests</a>
+<a href="#start">Get started</a>
+</div>
+</nav>
+
+<main id="top">
+<section class="hero wrap">
+<div class="hero-text">
+<p class="eyebrow">Ada’s discipline for JavaScript</p>
+<h1>Firmamentum makes JavaScript check itself.</h1>
+<p class="lede">Firmamentum (“support, strength”) brings Ada’s discipline to plain JavaScript, with no dependencies: checked types, records, lists, time and contracts, and a user interface built on them that never writes HTML text.</p>
+<div class="actions">
+<a class="btn btn-primary" href="#start">Get started</a>
+<a class="btn btn-ghost" href="#types">See the types</a>
+</div>
+</div>
+
+<figure class="terminal">
+<div class="terminal-bar"><span>a component, from the README</span><span>JavaScript</span></div>
+<pre class="code"><span class="kw">const</span> Counter = component('Counter', {
+  props: record('Counter_Props', { Start: Integer }),
+  state: record('Counter_State', { Count: Integer }),
+  init: (p) =&gt; Counter.state.make({ Count: p.Start }),
+  messages: { Increment: <span class="kw">null</span> },
+  update: (s) =&gt;
+    Counter.state.with(s, { Count: s.Count + 1 }),
+  view: (p, s, send) =&gt;
+    h('div', <span class="kw">null</span>,
+      h('span', <span class="kw">null</span>, 'Count: ', s.Count),
+      h('button', { on_click: () =&gt; send('Increment') }, '+')),
+});</pre>
+<figcaption>State changes only by a declared message, its payload typed; the new state and every view are checked before the page is touched.</figcaption>
+</figure>
+</section>
+
+<section class="glance" aria-label="At a glance">
+<dl class="glance-grid wrap">
+<div class="stat"><dt>dependencies</dt><dd>0</dd></div>
+<div class="stat"><dt>faults planted by the mutation test, every one caught</dt><dd>~700</dd></div>
+<div class="stat"><dt>browsers in the test: Chromium, Firefox, WebKit</dt><dd>3</dd></div>
+<div class="stat"><dt>free and open source</dt><dd>MIT</dd></div>
+</dl>
+</section>
+
+<section id="types" class="section wrap">
+<h2>Ada’s types, in JavaScript</h2>
+<p class="section-lede">A value stays a plain JavaScript value; nothing is wrapped. NaN, the infinities, -0 and unsafe integers never get into one.</p>
+<div class="table-wrap">
+<table class="spec">
+<thead><tr><th>Ada</th><th>Firmamentum</th></tr></thead>
+<tbody>
+<tr><td>type Percent is range 0 .. 100</td><td>range('Percent', 0, 100)</td></tr>
+<tr><td>overflow raises Constraint_Error</td><td>add, sub, mul, div checked</td></tr>
+<tr><td>type Colour is (Red, Green, Blue)</td><td>enumeration('Colour', ['Red', 'Green', 'Blue'])</td></tr>
+<tr><td>record types</td><td>record('Point', { X: Integer, Y: Integer }), frozen, no field added or lost</td></tr>
+<tr><td>bounded vectors</td><td>list_type('Points', Point, { max: 100 })</td></tr>
+<tr><td>Ada.Calendar</td><td>Time and Duration, different types; no Time + Time</td></tr>
+<tr><td>Pre, Post, 'Old</td><td>contract(name, { pre, old, post }, body)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Built-ins replaced after Firmamentum loads change none of its checks, and lock_builtins() stops the replacing itself.</p>
+</section>
+
+<section id="ui" class="section wrap">
+<h2>The user interface</h2>
+<p class="section-lede">Pages are built with h, and text is always a text node.</p>
+<div class="features">
+<div class="feature"><p class="crate">no HTML text</p><h3>No innerHTML, ever</h3><p class="body">No script, iframe or style element and no inline handlers: only the tags, attributes and events in its tables.</p></div>
+<div class="feature"><p class="crate">addresses</p><h3>Safe links</h3><p class="body">href and src go only to http, https, mailto or a relative address, read as a browser reads them.</p></div>
+<div class="feature"><p class="crate">accessibility</p><h3>Checked as it is drawn</h3><p class="body">Pictures need alt text, buttons and links a name, fields a label; headings may not skip a level.</p></div>
+<div class="feature"><p class="crate">policy</p><h3>A strict policy</h3><p class="body">No inline script, no eval and no HTML strings, so it can be served under a Content-Security-Policy that forbids them.</p></div>
+</div>
+</section>
+
+<section id="templates" class="section wrap">
+<h2>Sites without writing JavaScript</h2>
+<p class="section-lede">Start from a template: copy it, change its site.json and style.css, and run it. The server is plain Node with no dependencies.</p>
+<div class="features">
+<div class="feature"><p class="crate">accounts</p><h3>Log-in</h3><p class="body">Accounts with scrypt passwords, lockout, password changes and deletion.</p></div>
+<div class="feature"><p class="crate">comments</p><h3>Comments</h3><p class="body">A comment thread to embed under any page, like Disqus.</p></div>
+<div class="feature"><p class="crate">forum</p><h3>A forum</h3><p class="body">Topics and replies between members.</p></div>
+<div class="feature"><p class="crate">social</p><h3>Social and mail</h3><p class="body">A small social network, and mail between members.</p></div>
+</div>
+</section>
+
+<section id="tests" class="section wrap">
+<h2>Tests that catch bugs</h2>
+<div class="features">
+<div class="feature"><p class="crate">npm test</p><h3>Every line run</h3><p class="body">The library and the interface, at full line, branch and function coverage.</p></div>
+<div class="feature"><p class="crate">npm run mutants</p><h3>Mutation testing</h3><p class="body">About 700 faults planted one at a time; the tests must catch every one.</p></div>
+<div class="feature"><p class="crate">npm run fuzz</p><h3>Fuzzing</h3><p class="body">40,000 hostile addresses and elements, judged by the URL standard, and random update sessions.</p></div>
+<div class="feature"><p class="crate">npm run test:browser</p><h3>Three browsers</h3><p class="body">Chromium, Firefox and WebKit under the strict policy, driven as a visitor would.</p></div>
+</div>
+</section>
+
+<section id="start" class="section wrap">
+<div class="start-panel">
+<div class="start-text">
+<h2>Use Firmamentum</h2>
+<p>Needs Node for the tests and the template server; the library itself is plain JavaScript for the browser.</p>
+<a class="btn btn-mint" href="https://github.com/Encephalon-Systems/firmamentum#readme">Read the full guide</a>
+</div>
+<div class="commands" data-copy>
+<pre><span class="comment"># get the source</span>
+git clone https://github.com/Encephalon-Systems/firmamentum
+cd firmamentum
+
+<span class="comment"># the tests</span>
+npm test
+
+<span class="comment"># a template site</span>
+node templates/kit/serve.mjs templates/forum</pre>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="footer-row wrap">
+<p>Firmamentum is free software under the MIT licence.</p>
+<p class="footer-links"><a href="https://github.com/Encephalon-Systems/firmamentum">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>

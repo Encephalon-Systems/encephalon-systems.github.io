@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuntius — Encephalon Systems</title>
+<meta name="description" content="Nuntius is an HTTPS client in Ada on Sigillum's TLS 1.3, with no curl and no OpenSSL, its parsers proved in SPARK.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<div class="site">
+
+<header class="header">
+<nav class="nav wrap" aria-label="Main">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E</span>Encephalon</a>
+<div class="nav-links">
+<a href="eternity.html">Eternity</a>
+<a href="ada-prolog.html">ada-prolog</a>
+<a href="discere.html">Discere</a>
+<a href="fenestra.html">Fenestra</a>
+<a href="tabula.html">Tabula</a>
+<a href="libellus.html">Libellus</a>
+<a href="pictura.html">Pictura</a>
+<a href="sigillum.html">Sigillum</a>
+<a href="nuntius.html" aria-current="page">Nuntius</a>
+<a href="firmamentum.html">Firmamentum</a>
+<a class="btn btn-outline" href="https://github.com/Encephalon-Systems/nuntius">Source on GitHub</a>
+</div>
+</nav>
+</header>
+
+<nav class="page-nav" aria-label="On this page">
+<div class="wrap">
+<span class="here">Nuntius</span>
+<a href="#warning">Read first</a>
+<a href="#does">What it does</a>
+<a href="#tests">Tests</a>
+<a href="#proof">Proof</a>
+<a href="#start">Get started</a>
+</div>
+</nav>
+
+<main id="top">
+<section class="hero wrap">
+<div class="hero-text">
+<p class="eyebrow">HTTPS in Ada</p>
+<h1>Nuntius fetches over HTTPS, and refuses the rest.</h1>
+<p class="lede">Nuntius (“messenger”) is an HTTPS client in Ada, on Sigillum’s TLS 1.3. No C library does its work: not curl, not OpenSSL. The name lookup and the sockets are the system’s; everything after is Ada.</p>
+<div class="actions">
+<a class="btn btn-primary" href="#start">Get started</a>
+<a class="btn btn-ghost" href="#does">See what it refuses</a>
+</div>
+</div>
+
+<figure class="terminal">
+<div class="terminal-bar"><span>use, from the README</span><span>Ada 2022</span></div>
+<pre class="code"><span class="kw">with</span> Nuntius.Client; <span class="kw">use</span> Nuntius.Client;
+
+Answer : Result;
+<span class="kw">begin</span>
+   Get_To_File ("https://example.org/picture.jpg",
+                "/tmp/picture.jpg",
+                Max_Bytes =&gt; 64 * 1024 * 1024,
+                Seconds   =&gt; 30.0,
+                Answer    =&gt; Answer);
+   <span class="kw">if</span> Answer.What = Fetched <span class="kw">then</span> ...</pre>
+<figcaption>The file is written aside and renamed when whole, so a half file is never read.</figcaption>
+</figure>
+</section>
+
+<section id="warning" class="section wrap">
+<h2>Read this first</h2>
+<p class="section-lede"><strong>Nuntius’s security is Sigillum’s, and Sigillum has not been reviewed by anyone outside this project.</strong> Do not use Nuntius for anything whose secrecy or integrity matters, such as passwords, payments or private data, until it has been. Fetching public pictures for a reader, as Lector does, is the use it is meant for today.</p>
+</section>
+
+<section class="glance" aria-label="At a glance">
+<dl class="glance-grid wrap">
+<div class="stat"><dt>redirects at most, and never to http:</dt><dd>5</dd></div>
+<div class="stat"><dt>KB of headers, at most</dt><dd>64</dd></div>
+<div class="stat"><dt>SPARK checks proved in its parsers, none open</dt><dd>186</dd></div>
+<div class="stat"><dt>free and open source</dt><dd>MIT</dd></div>
+</dl>
+</section>
+
+<section id="does" class="section wrap">
+<h2>What it does, and refuses</h2>
+<div class="table-wrap">
+<table class="spec">
+<thead><tr><th>Package</th><th>What</th><th>Standard</th></tr></thead>
+<tbody>
+<tr><td>Nuntius.URLs</td><td>addresses: https: only, read strictly</td><td>RFC 3986</td></tr>
+<tr><td>Nuntius.HTTP</td><td>HTTP/1.1 answers, read in pieces: by length, chunked, or until the close</td><td>RFC 9112</td></tr>
+<tr><td>Nuntius.Client</td><td>the fetch: lookup, connection, handshake, request, redirects, time limit</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Refused: http: addresses and redirects to them; user names, passwords or IP addresses in an address; answers that could be read two ways (two lengths, a length beside chunking, folded headers). A body read until the close counts only if the server said close_notify. It sends the request and the same User-Agent for everyone, and nothing else: no cookies, no referrer.</p>
+</section>
+
+<section id="tests" class="section wrap">
+<h2>Tests</h2>
+<p class="section-lede">The offline tests feed each answer whole, a byte at a time, cut in two at every place, and into outputs one and two bytes wide: every way must agree.</p>
+<div class="features">
+<div class="feature"><p class="crate">refusals</p><h3>Each refusal earns its place</h3><p class="body">Versions of the reader made to break, each with one refusal removed, each fail the tests.</p></div>
+<div class="feature"><p class="crate">Lector</p><h3>In use</h3><p class="body">Lector and Scriptor fetch web pictures with it into memory, and decode them there, as a browser does.</p></div>
+</div>
+<p class="note">Not yet: HTTP/2, a connection kept for several requests, compressed answers, proxies, IPv6 literals.</p>
+</section>
+
+<section id="proof" class="section wrap">
+<h2>Proof</h2>
+<p class="section-lede">The parts that read what the network sends are written in SPARK and proved free of run-time errors, whatever an address or a server sends. Nuntius.Client, with its sockets, files and heap, is ordinary Ada.</p>
+<div class="table-wrap">
+<table class="spec">
+<thead><tr><th>Unit</th><th>Checks</th><th>Open</th></tr></thead>
+<tbody>
+<tr><td>Nuntius.URLs, Nuntius.HTTP</td><td>169 run-time, 7 contracts, 10 initialisation</td><td>0</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="start" class="section wrap">
+<div class="start-panel">
+<div class="start-text">
+<h2>Build and test Nuntius</h2>
+<p>Needs GNAT and gprbuild, with Sigillum checked out beside Nuntius; the proofs need gnatprove.</p>
+<a class="btn btn-mint" href="https://github.com/Encephalon-Systems/nuntius#readme">Read the full guide</a>
+</div>
+<div class="commands" data-copy>
+<pre><span class="comment"># get the source, side by side</span>
+git clone https://github.com/Encephalon-Systems/sigillum
+git clone https://github.com/Encephalon-Systems/nuntius
+cd nuntius
+
+<span class="comment"># build and run the offline tests</span>
+NUNTIUS_CONTRACTS=on gprbuild -P tests/nuntius_tests.gpr
+bin/tests-contracts-on/test_nuntius
+
+<span class="comment"># the proofs</span>
+gnatprove -P nuntius.gpr --level=2 -u nuntius-urls.adb nuntius-http.adb</pre>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="footer-row wrap">
+<p>Nuntius is free software under the MIT licence.</p>
+<p class="footer-links"><a href="https://github.com/Encephalon-Systems/nuntius">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pictura — Encephalon Systems</title>
+<meta name="description" content="Pictura decodes PNG, JPEG, TIFF, GIF and WebP images in SPARK Ada, with no heap, proved free of run-time errors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<div class="site">
+
+<header class="header">
+<nav class="nav wrap" aria-label="Main">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E</span>Encephalon</a>
+<div class="nav-links">
+<a href="eternity.html">Eternity</a>
+<a href="ada-prolog.html">ada-prolog</a>
+<a href="discere.html">Discere</a>
+<a href="fenestra.html">Fenestra</a>
+<a href="tabula.html">Tabula</a>
+<a href="libellus.html">Libellus</a>
+<a href="pictura.html" aria-current="page">Pictura</a>
+<a href="sigillum.html">Sigillum</a>
+<a href="nuntius.html">Nuntius</a>
+<a href="firmamentum.html">Firmamentum</a>
+<a class="btn btn-outline" href="https://github.com/Encephalon-Systems/pictura">Source on GitHub</a>
+</div>
+</nav>
+</header>
+
+<nav class="page-nav" aria-label="On this page">
+<div class="wrap">
+<span class="here">Pictura</span>
+<a href="#formats">Formats</a>
+<a href="#design">Design</a>
+<a href="#tests">Tests</a>
+<a href="#proof">Proof</a>
+<a href="#start">Get started</a>
+</div>
+</nav>
+
+<main id="top">
+<section class="hero wrap">
+<div class="hero-text">
+<p class="eyebrow">Image decoders in SPARK</p>
+<h1>Pictura reads hostile pictures safely.</h1>
+<p class="lede">Pictura (“painting”) decodes PNG, JPEG, TIFF, GIF and WebP in Ada, written in SPARK so that it can be proved free of run-time errors. Image libraries are among the most attacked code there is; Pictura is built for that.</p>
+<div class="actions">
+<a class="btn btn-primary" href="#start">Get started</a>
+<a class="btn btn-ghost" href="#formats">See the formats</a>
+</div>
+</div>
+
+<figure class="terminal">
+<div class="terminal-bar"><span>use, from the README</span><span>Ada 2022</span></div>
+<pre class="code"><span class="comment">--  the size, from the header</span>
+Pictura.PNG.Read_Header (Data, H, Result);
+<span class="comment">--  then the caller allocates both buffers</span>
+Pictura.PNG.Decode (Data, Scratch, Image, H, Result);
+
+<span class="comment">--  TIFF through your own byte source</span>
+<span class="kw">package</span> Disk_TIFF <span class="kw">is new</span> Pictura.TIFF (Disk, Read_At);
+Disk_TIFF.Read_Page (S, 0, Page, Result);
+Disk_TIFF.Decode_Region (S, Page, X, Y, W, H, ...);</pre>
+<figcaption>The library never allocates: every buffer is the caller’s, sized from the header.</figcaption>
+</figure>
+</section>
+
+<section class="glance" aria-label="At a glance">
+<dl class="glance-grid wrap">
+<div class="stat"><dt>SPARK checks proved across every decoder, none open</dt><dd>4,934</dd></div>
+<div class="stat"><dt>formats: PNG, JPEG, TIFF, GIF, WebP</dt><dd>5</dd></div>
+<div class="stat"><dt>PngSuite images, each read or refused as it should be</dt><dd>176</dd></div>
+<div class="stat"><dt>free and open source</dt><dd>MIT</dd></div>
+</dl>
+</section>
+
+<section id="formats" class="section wrap">
+<h2>What it reads</h2>
+<div class="table-wrap">
+<table class="spec">
+<thead><tr><th>Package</th><th>Reads</th></tr></thead>
+<tbody>
+<tr><td>Pictura.PNG</td><td>Every PNG of the standard, 1 to 16 bits, interlaced, CRCs checked, transparency; and animated PNG, frame by frame.</td></tr>
+<tr><td>Pictura.JPEG</td><td>Baseline and progressive JPEG, any sampling, restart markers; identical to libjpeg-turbo’s default decoder.</td></tr>
+<tr><td>Pictura.TIFF</td><td>TIFF 6.0 and BigTIFF, either byte order, strips and tiles, uncompressed, LZW, Deflate and PackBits; several pages.</td></tr>
+<tr><td>Pictura.GIF</td><td>GIF87a and GIF89a, the first image or every frame of the animation, with its delays and disposal.</td></tr>
+<tr><td>Pictura.WebP</td><td>Lossless and lossy WebP, alpha, and animations.</td></tr>
+<tr><td>Pictura.Inflate, LZW, Checksums</td><td>DEFLATE in zlib, TIFF’s LZW and PackBits, CRC-32 and Adler-32.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">TIFF is read through a generic byte source, not a buffer holding the file, so an archive’s master image of any size is decoded a region at a time, in memory bounded by the region.</p>
+</section>
+
+<section id="design" class="section wrap">
+<h2>Built for hostile files</h2>
+<p class="section-lede">A decoder reads files from anywhere.</p>
+<ol class="steps">
+<li class="step"><span class="num">01</span><h3>No heap</h3><p class="body">The caller gives every buffer, sized from the header before anything is decoded.</p></li>
+<li class="step"><span class="num">02</span><h3>Refused, not read past</h3><p class="body">A damaged file gives a status (Truncated, Malformed, Bad_Checksum, Unsupported, Too_Large), never an exception or an overflow.</p></li>
+<li class="step"><span class="num">03</span><h3>Proved</h3><p class="body">Every array index in range, every integer in range and every loop ending, for any input the preconditions allow.</p></li>
+<li class="step"><span class="num">04</span><h3>Checked against references</h3><p class="body">Whether the pixels are the right pixels is what the tests check, byte for byte.</p></li>
+</ol>
+</section>
+
+<section id="tests" class="section wrap">
+<h2>Tests against reference decoders</h2>
+<p class="section-lede">Each set of test files is made by a script in tools/, against the decoder that defines the format.</p>
+<div class="features">
+<div class="feature"><p class="crate">PNG</p><h3>All of PngSuite</h3><p class="body">176 images, 14 of which must be refused, against pypng; and 90 animations built chunk by chunk.</p></div>
+<div class="feature"><p class="crate">JPEG</p><h3>Against djpeg</h3><p class="body">Baseline, progressive, every sampling, restart intervals and arithmetic tables, compared with djpeg by CRC.</p></div>
+<div class="feature"><p class="crate">WebP</p><h3>Against libwebp</h3><p class="body">Lossless and lossy files from libwebp 1.6.0 with every option VP8 has, and animations frame by frame.</p></div>
+<div class="feature"><p class="crate">hostile files</p><h3>Never an exception</h3><p class="body">Every case damaged at random, thousands of times: never an exception.</p></div>
+</div>
+</section>
+
+<section id="proof" class="section wrap">
+<h2>Proof</h2>
+<p class="section-lede">Proved with GNATprove at level 2: no overflow, no index out of range, no uninitialised read, and every stated contract met.</p>
+<div class="table-wrap">
+<table class="spec">
+<thead><tr><th>Unit</th><th>Checks</th><th>Open</th></tr></thead>
+<tbody>
+<tr><td>PNG and APNG (with zlib and checksums)</td><td>970</td><td>0</td></tr>
+<tr><td>LZW and PackBits</td><td>105</td><td>0</td></tr>
+<tr><td>TIFF</td><td>476</td><td>0</td></tr>
+<tr><td>JPEG</td><td>931</td><td>0</td></tr>
+<tr><td>GIF (with its animation)</td><td>402</td><td>0</td></tr>
+<tr><td>WebP (lossless, and the animation)</td><td>1,101</td><td>0</td></tr>
+<tr><td>WebP (lossy, VP8)</td><td>916</td><td>0</td></tr>
+<tr><td>Blending</td><td>33</td><td>0</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="start" class="section wrap">
+<div class="start-panel">
+<div class="start-text">
+<h2>Build and test Pictura</h2>
+<p>Needs GNAT and gprbuild; the proofs need gnatprove. The example viewer also needs Tabula.</p>
+<a class="btn btn-mint" href="https://github.com/Encephalon-Systems/pictura#readme">Read the full guide</a>
+</div>
+<div class="commands" data-copy>
+<pre><span class="comment"># get the source</span>
+git clone https://github.com/Encephalon-Systems/pictura
+cd pictura
+
+<span class="comment"># build and run the tests</span>
+gprbuild -P tests/pictura_tests.gpr -XPICTURA_CONTRACTS=on
+bin/tests-contracts-on/test_pictura
+
+<span class="comment"># the proofs</span>
+gnatprove -P pictura.gpr --level=2
+gnatprove -P prove/prove.gpr -u proof_tiff.ads --level=2</pre>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="footer-row wrap">
+<p>Pictura is free software under the MIT licence.</p>
+<p class="footer-links"><a href="https://github.com/Encephalon-Systems/pictura">GitHub</a></p>
+</div>
+</footer>
+</div>
+</body>
+</html>
